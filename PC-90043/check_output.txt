@@ -1,0 +1,26 @@
+Checked fixture 1 including calibration and all two-minus/two-plus amplitudes
+Checked fixture 2 including calibration and all two-minus/two-plus amplitudes
+Matched 300 archived phase-cycle rates modulo 1295029
+Certified design lower bound 0.00661222
+Numerical singular values for orientation only [0.14769348 0.14567608 0.03568619 0.01510473 0.00661307 0.00661305
+ 0.00661287 0.00661279 0.00661271 0.00661222 0.00661222]
+Fixture 1 complex polynomial residual l1 bound 2.831660075422802e-07
+Fixture 1 partial transpose bound 429.61196937309853
+Fixture 2 complex polynomial residual l1 bound 6.13778318926014e-07
+Fixture 2 partial transpose bound 947.2661854645864
+Bernstein leaves 35376
+Fixture 1 row count 2 strict upper bound 0.00661222
+Fixture 1 row count 3 strict upper bound 0.00661222
+Fixture 1 row count 4 strict upper bound 0.00661222
+Fixture 1 row count 5 strict upper bound 0.00661222
+Fixture 1 row count 6 strict upper bound 0.00661222
+Tradeoff 1 residual 2.2511279439014832e-08 upper 1.0112994196082705
+Tradeoff 2 residual 1.6164752648989527e-08 upper 1.0293984158870693
+Fixture 1 rows 7 scaled last-column squared norm at most 46.304878067974094 if sigma >= 0.006847
+Fixture 1 rows 8 scaled last-column squared norm at most 46.36284287209231 if sigma >= 0.006895
+Fixture 1 rows 9 scaled last-column squared norm at most 36.93873981418635 if sigma >= 0.00661222
+Certified global upper bound 0.006895
+Fractional example with 13 settings, split 3 10 weight totals 8 3 exceeds 0.0069028
+Fractional example with 11 settings, split 8 3 weight totals 8 3 exceeds 0.0067609
+Fractional example with 11 settings, split 7 4 weight totals 7 4 exceeds 0.0067306
+PASS. Partial result. Relative enclosure width 14139/330611

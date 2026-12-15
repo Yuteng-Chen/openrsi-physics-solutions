@@ -1,0 +1,50 @@
+Python 3.12.16
+Mixed box (7 binary, 1 ternary): cap 208/15
+Two fixed sites (0 binary, 6 ternary): cap 10
+Two fixed sites (1 binary, 5 ternary): cap 8
+Prior moment tests: all 65,536 words, all inequalities and masses passed
+Fibre: 51960 admissible ordered choices, 2294 normalized multisets
+Fibre: 2294 covered, 113664 off-fibre checks, 74 strict endpoints, minimum integer slack 2
+check_mass12.py
+r=3: 21 exterior graphs/hit counts, U contribution 24 > full upper 20
+r=4: 44 exterior graphs/hit counts, U contribution 108 > full upper 104
+r=5: 134 exterior graphs/hit counts, U contribution -288 > full upper -298
+check_auxiliary.py
+All 65,536 words passed. Caps: 40/3, 16/3, 12, 8
+check_tensors.py
+3 factors: 14400 subset checks, 8 unpaired zeros
+4 factors: 216000 subset checks, 0 unpaired zeros
+audit.py
+seven binary = 8
+eight binary = 64/5
+seven binary and one ternary = 208/15
+five binary = 32/3
+six binary = 4
+four ternary = 12
+six ternary = 10
+one binary five ternary = 8
+three-fixed binary = 16/5
+r=3: 17 relaxed degree profiles, inside 24, full upper 20
+r=4: 21 relaxed degree profiles, inside 108, full upper 104
+r=5: 20 relaxed degree profiles, inside -288, full upper -298
+PASS saturation roots, Cauchy equality and final union contradiction
+audit556.py
+PASS 40/3 and 16/3 caps, J saturation, ternary table types and 30 path profiles
+PASS triple counts for 8 and 9 words, four possible minority extensions and eight affine columns
+PASS 3 ambient ternary tensor factors, 216000 cases, 120 unpaired zero sums
+PASS 4 ambient ternary tensor factors, 3240000 cases, 0 unpaired zero sums
+PASS 150 ordered ternary-pair tables and six-site matching multiplicities
+balanced layers 90 labelled arrays 51678
+seed 1 3732415145875590195 maps 14 groups 1216 completions 18296 reps 129
+seed 2 3732417207428434995 maps 8 groups 574 completions 0 reps 0
+seed 3 3732424422863391795 maps 19 groups 592 completions 918 reps 71
+seed 4 3732424422894848595 maps 8 groups 528 completions 4 reps 3
+seed 5 3732424551743867445 maps 3 groups 550 completions 32 reps 10
+seed 6 3732457536555961395 maps 31 groups 568 completions 240 reps 37
+seed 7 3732457536666060195 maps 13 groups 578 completions 0 reps 0
+seed 8 3732457600979487795 maps 20 groups 560 completions 16 reps 4
+seed 9 3867565589863515795 maps 12 groups 537 completions 32 reps 4
+seed 10 3867567586929920595 maps 38 groups 680 completions 281 reps 17
+total 19819 representatives 275
+side search nodes 137351 histogram 0:90 1:138 2:24 3:3 4:8 6:12
+No compatible pair of sides.

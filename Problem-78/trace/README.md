@@ -1,0 +1,5 @@
+# Technical activity excerpt
+
+This is a redacted, topic-specific selection of 104 timestamped code-execution calls from the research session. The timestamps are UTC. These calls show searches, original file drafts, intermediate calculations, failures, debugging and checks as they occurred. Some commands are JavaScript wrappers around shell work or public-source lookups. The identifiers of short-lived local processes are only useful for associating starts and finishes in this record.
+
+Each JSON line contains a start time, finish time, stream, input and output or an explicit omission marker. The excerpt excludes private conversation and identifiers, unrelated work, private system information, browser interactions, third-party source text and some repetitive output. It is not the complete session. Early hypotheses, computations and draft statements in this record can be superseded. Refer to the final manuscript and validation programs for the claims being submitted. The technical log is [here](../log.md).

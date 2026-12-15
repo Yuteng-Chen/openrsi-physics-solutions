@@ -1,0 +1,25 @@
+Auxiliary verification only. The scoped full-conjecture Lean checker was not run.
+$ python3 --version
+Python 3.12.16
+$ python3 -I -B verify_general.py
+PASS 61 exact rational separation and interpolation cases
+PASS 120 direct Cartesian states in 12 block types, up to 27 reflections
+     maximum error in linearized torus angles 3.870e-11 rad
+PASS 4 simultaneous interval limits, maximum error 2.705e-14
+PASS moving singleton endpoint, derivative error 6.529e-09
+PASS 3 quadratic variations with azimuths, maximum error 1.977e-09
+PASS launch inverse for six original multiplicity patterns, maximum scaled error 1.505e-14
+Auxiliary checks only. No official checker verdict is asserted.
+$ python3 -I -B verify.py
+PASS exact polynomial checks for separation and focal reflection
+PASS exact Vandermonde factorization, orders 2 and 3
+PASS blocks (2,2), u=0.35, 28 states, maximum distance 5.570e-13
+PASS blocks (1,2), u=0.35, 28 states, maximum distance 3.785e-13
+PASS blocks (2,1), u=0.35, 28 states, maximum distance 4.862e-13
+PASS blocks (1,2), u=0, 28 states, maximum distance 1.114e-12
+PASS blocks (1,1), u=0, 28 states, maximum distance 1.327e-12
+PASS blocks (1,1), u=0.35, 28 states, maximum distance 7.467e-13
+PASS 9 near-limit frequency vectors at offset 1e-8, maximum distance 5.660e-09
+PASS 9 focal-disk expansions, maximum relative coefficient error 4.953e-09
+PASS 105 focal returns and reversals, maximum error 2.234e-15
+All auxiliary checks passed. No official checker result is asserted.
