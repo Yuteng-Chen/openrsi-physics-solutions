@@ -1,0 +1,2 @@
+'ThreePoint.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePoint.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+Exact rank-two Gram minors for 2 active labels
+Exact rank-two Gram minors for 3 active labels
+Exact rank-two Gram minors for 5 active labels
+Exact rank-two Gram minors for 11 active labels
+Bidirectional sector maps 228 out of 10000 tested matrices
+Four-cycle generator action and reflection symmetry verified
+Incoming rank, generator factorization and Krylov ranks verified for (1, 2, 3, 5, 8, 13)

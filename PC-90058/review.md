@@ -1,0 +1,10 @@
+# Independent read of the projective Chernoff proof
+
+15 December 2026 UTC, 14:10 and 14:15. Review verdict on the main theorem, equality and stability statements of the received text is **pass**. I found no mathematical gap. This is an internal proof review, not an official check or a claim of exhaustive novelty.
+
+- The sign of the derivative in Section 2 follows by testing the lower operator bound against the positive part of the state difference and the upper bound against its negative part. Both slacks are nonnegative at every parameter. The integral kernel argument forces each support into the corresponding equality subspace of the order comparison. This excludes noncommuting equality examples even with a kernel in the difference.
+- The folded distribution in Section 3 has density proportional to the hyperbolic cosine on the half interval. Its likelihood ratio for the larger tilt decreases strictly, while the conditional mean increases strictly there. Pairing reflected points gives the other comparison including the order one-half boundary. Thus the derivative of the optimized secant coefficient is strictly positive on the left half of the width interval.
+- The mixture identities and signs in (4) hold. The two extremal likelihood ratios have total weight T/d and can coexist with the central ratio one precisely as stated. At T=d the optional central coordinate must be deleted or replaced by proportional splitting of another coordinate to keep faithfulness.
+- In Section 5, a zero quadratic form on either compressed component would put the same vector in both kernels, excluded by faithfulness. Projecting a purification bounds the component distances. The weights for one component sum to one across the two adjusted states, so no extra factor two is needed. The qubit sum of a full-support extremizing pair is the identity. This gives a first-order distance lower bound against a second-order deficit.
+
+An auxiliary calculation on qubits is recorded separately. It concerns the half-order trace overlap only and is not used in this verdict.

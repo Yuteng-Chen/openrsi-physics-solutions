@@ -1,0 +1,4 @@
+PASS 8 symbolic identities
+PASS 400 complex matrix pairs, 11 orders per pair including numerical minimizer
+PASS 36 exact-envelope examples, 30 nonorthogonal mixtures and 24 imbalance tests
+PASS 2 extra symbolic identities for the qubit supplement

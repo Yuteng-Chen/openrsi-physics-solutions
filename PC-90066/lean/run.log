@@ -1,0 +1,20 @@
+UTC start 2026-12-15T15:08:11.733834+00:00
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -s65536 -DwarningAsError=true -o Main.olean Main.lean
+sha256 aadd5c386d8c87bd092985d5a22c8d119d8dea72a5d4b03a0ad124892abffd21
+'Quadric.spectralMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadric.rankWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadric.exceptionalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadric.thirteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadric.gridBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadric.thetaScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s65536 -DwarningAsError=true -o LargeP.olean LargeP.lean
+sha256 8618c04a3d15150de99e7018e5ccd56c9daf0df387bd6d108a3c2c5dae51f07c
+'LargeP.chordEnds' does not depend on any axioms
+'LargeP.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeP.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeP.constantPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeP.twoPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeP.finalExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 12 axiom reports checked in 2 files
+UTC end 2026-12-15T15:08:15.258994+00:00

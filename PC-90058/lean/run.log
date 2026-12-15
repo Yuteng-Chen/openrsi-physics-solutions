@@ -1,0 +1,23 @@
+UTC start 2026-12-15T15:08:05.062972+00:00
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -s65536 -DwarningAsError=true -o Main.olean Main.lean
+sha256 d5e97ddd3316a1a30ccdf168d0796a384628ff10dce5b714355e33c27eda8bb2
+'PC90058.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.exponentObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.threePointSharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.balancedIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.envelopeAndRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.foldedComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.reflectedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.covarianceIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.blochReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.derivativeNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.slopeDecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.branchFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.lowWidthBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.highWidthDecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.branchChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90058.noInteriorMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 17 axiom reports checked in 1 files
+UTC end 2026-12-15T15:08:11.693551+00:00

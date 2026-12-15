@@ -1,0 +1,4 @@
+Input SHA-256 32f9aeddb18081ec0bba304476cde26f7bf7251f5d1befb9359999d79e96ad69
+Automorphisms explicitly checked: 252. Rooted triples covered: 221815.
+Exact positive Gram residuals on 34 matrices. Minimum row slack 1077756666851/1099511627776.
+PASS, all theta dual matrices positive definite.
