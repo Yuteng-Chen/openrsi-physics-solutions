@@ -1,0 +1,15 @@
+TOTAL schemes 867 masks 4469840 bases 42128078714 nonsingular 17004778318 psd 6360702851 wide 297141312
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+TOTAL schemes 430 masks 8029752 bases 205393114823 nonsingular 67703058796 psd 30020268459 wide 4907253105
+GPU refusals 223 rechecked masks 30 replayed bases 2299
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+TOTAL schemes 347 masks 5196 bases 281570 nonsingular 215313 psd 87338 wide 0
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+PASS 199 groups 161 full power partitions 706 extra automorphism partitions
+PASS: all 918 nonabelian group multiplication and spectral tables.
+Counter({'rank': 511, 'kept': 347, 'spectrum': 137, 'closure': 4}) Counter({3: 205, 4: 85, 5: 23, 6: 20, 9: 6, 7: 4, 8: 3, 10: 1})
+1397843 checked 0 unresolved 8 controls 543 positive shifts
+exhaustive 173 tables 276 group types 29560930304 mask trials 1396374 LP checks
+sampled 21 tables 25 group types 88080384 mask trials 1469 LP checks
+orders in sample [64, 72, 81, 96, 108]
+PASS

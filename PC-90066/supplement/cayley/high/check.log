@@ -1,0 +1,4 @@
+exhaustive 173 tables 276 group types 29560930304 mask trials 1396374 LP checks
+sampled 21 tables 25 group types 88080384 mask trials 1469 LP checks
+orders in sample [64, 72, 81, 96, 108]
+PASS

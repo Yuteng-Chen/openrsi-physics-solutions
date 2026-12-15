@@ -1,0 +1,45 @@
+Four-deletion baseline and representatives
+PASS: theta < 27.045, affine-factor certificate cost > 27.1
+Radius proof
+PASS: compression >= 0.32, tail >= 0.163 * distance, strict exclusion through 3/4.
+PASS: both Gram bounds >= 108/1024 on 34 representatives.
+PASS 68 integer Gram tests; minimum margin 1251513287
+PASS: strict inequality at radius 3/4, rational comparisons verified.
+Cayley checks
+TOTAL schemes 867 masks 4469840 bases 42128078714 nonsingular 17004778318 psd 6360702851 wide 297141312
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+TOTAL schemes 430 masks 8029752 bases 205393114823 nonsingular 67703058796 psd 30020268459 wide 4907253105
+GPU refusals 223 rechecked masks 30 replayed bases 2299
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+TOTAL schemes 347 masks 5196 bases 281570 nonsingular 215313 psd 87338 wide 0
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.
+PASS 199 groups 161 full power partitions 706 extra automorphism partitions
+PASS: all 918 nonabelian group multiplication and spectral tables.
+Counter({'rank': 511, 'kept': 347, 'spectrum': 137, 'closure': 4}) Counter({3: 205, 4: 85, 5: 23, 6: 20, 9: 6, 7: 4, 8: 3, 10: 1})
+1397843 checked 0 unresolved 8 controls 543 positive shifts
+exhaustive 173 tables 276 group types 29560930304 mask trials 1396374 LP checks
+sampled 21 tables 25 group types 88080384 mask trials 1469 LP checks
+orders in sample [64, 72, 81, 96, 108]
+PASS
+Independent rational checks
+cayley {'tables': 867, 'masks': 4469840, 'tries': 42128078714, 'refused': 0, 'flags': 0, 'small_tables': 121, 'small_tries': 5059}
+normal {'tables': 430, 'masks': 8029752, 'tries': 205393114823, 'refused': 223, 'flags': 30, 'small_tables': 58, 'small_tries': 4028, 'repair_tries': 2299}
+primitive {'tables': 347, 'masks': 5196, 'tries': 281570, 'refused': 0, 'flags': 0, 'small_tables': 313, 'small_tries': 7923}
+PASS {'tables': 1644, 'masks': 12504788, 'tries': 247521475107, 'small_tables': 492, 'small_tries': 17010, 'refused': 223, 'flags': 30, 'repair_tries': 2299}
+Abelian exact character tables 199 161 867
+Nonabelian group laws, class counts, alias coverage, product checks 918 655 430
+Primitive unordered actions and exact products 999 347
+Abelian invariant factor groups 199
+All orders match A000001; 918 nonabelian tables, 1117 total
+ranks 2 18 groups 816
+ranks 19 32 groups 276
+ranks 33 64 groups 25
+exhaustive 173 tables 29560930304 trials
+sampled 21 tables 88080384 trials
+sampled orders [64, 72, 81, 96, 108]
+PASS all 301 high-rank labels and all integer character identities
+473432068 mask trials including one control table, 432243 hits
+PASS all worker assignments, signs and recorded hit counts {True: 1469, False: 1396374}
+PASS exact hit multiset comparison at ranks 19 through 24 and all sampled ranks
+CPU mask trials excluding control 473432064 hits 432242
+PASS offline supplement

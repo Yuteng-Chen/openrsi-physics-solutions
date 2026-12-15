@@ -1,0 +1,4 @@
+PC-90066-Cayley {'tables': 867, 'masks': 4469840, 'tries': 42128078714, 'refused': 0, 'flags': 0, 'small_tables': 121, 'small_tries': 5059}
+normal {'tables': 430, 'masks': 8029752, 'tries': 205393114823, 'refused': 223, 'flags': 30, 'small_tables': 58, 'small_tries': 4028, 'repair_tries': 2299}
+primitive {'tables': 347, 'masks': 5196, 'tries': 281570, 'refused': 0, 'flags': 0, 'small_tables': 313, 'small_tries': 7923}
+PASS {'tables': 1644, 'masks': 12504788, 'tries': 247521475107, 'small_tables': 492, 'small_tries': 17010, 'refused': 223, 'flags': 30, 'repair_tries': 2299}

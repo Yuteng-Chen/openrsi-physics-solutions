@@ -1,0 +1,5 @@
+# Research record
+
+[events.jsonl](events.jsonl) contains 41 timestamped excerpts from the Codex shell tool record for this supplement. Lines 1–15 cover the initial low-rank searches, the projector calculation, the CPU verifier, the failed eigensolver batch and a retry. Lines 16–38 cover group generation, a failed character-table check and its correction, enumeration, the screen, the LP check and CPU repair. Lines 39–41 document the 64-bit counter change and replay. See [log.md](../log.md) for the timeline and [review](../review/) for the separate AI checks.
+
+These excerpts preserve selected commands and output, including obsolete intermediate code. Some asynchronous results were collected later or in the same tool call as a separate command. Host details, user conversation, private paths, credentials, unrelated work and some output are omitted. This is a selective export and does not represent the complete session. Use [the reproduction instructions](../README.md) to rerun the final checks.

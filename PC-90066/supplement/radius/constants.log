@@ -1,0 +1,1 @@
+PASS: compression >= 0.32, tail >= 0.163 * distance, strict exclusion through 3/4.

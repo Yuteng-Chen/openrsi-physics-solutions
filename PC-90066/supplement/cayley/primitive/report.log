@@ -1,0 +1,21 @@
+TOTAL schemes 347 masks 5196 bases 281570 nonsingular 215313 psd 87338 wide 0
+Full schemes 0 masks 0 bases 0 nonsingular 0 psd 0 wide 0
+Others schemes 347 masks 5196 bases 281570 nonsingular 215313 psd 87338 wide 0
+3 schemes 205 masks 820 bases 2050 nonsingular 2050 psd 1640 wide 0
+4 schemes 85 masks 680 bases 2975 nonsingular 2790 psd 2026 wide 0
+5 schemes 23 masks 368 bases 2898 nonsingular 2430 psd 1609 wide 0
+6 schemes 20 masks 640 bases 9240 nonsingular 7244 psd 4336 wide 0
+7 schemes 4 masks 256 bases 6864 nonsingular 4784 psd 2970 wide 0
+8 schemes 3 masks 384 bases 19305 nonsingular 15530 psd 6590 wide 0
+9 schemes 6 masks 1536 bases 145860 nonsingular 113605 psd 39693 wide 0
+10 schemes 1 masks 512 bases 92378 nonsingular 66880 psd 28474 wide 0
+CPU Control mask 1 theta 28 indefinite bases 1 cost minus theta -0.813068228783
+CPU P100-3 mask 2 theta 80/3 indefinite bases 1 cost minus theta 0.744603170554
+CPU P105-1 mask 2 theta 25 indefinite bases 2 cost minus theta 1.61403161162
+CPU P81-10 mask 1 theta 21 indefinite bases 3 cost minus theta 4.47603013861
+CPU P100-5 mask 25 theta 205/22 indefinite bases 11 cost minus theta 3.25309947393
+CPU P81-17 mask 30 theta 9 indefinite bases 4 cost minus theta 5.77123616633
+CPU P81-16 mask 30 theta 9 indefinite bases 9 cost minus theta 5.77123616633
+CPU P81-1 mask 10 theta 21 indefinite bases 22 cost minus theta 4.47603013861
+CPU P81-4 mask 126 theta 9 indefinite bases 84 cost minus theta 5.77123616633
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.

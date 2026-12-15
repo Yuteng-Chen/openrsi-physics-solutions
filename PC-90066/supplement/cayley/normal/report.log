@@ -1,0 +1,67 @@
+Resolved Full_108-13 0 bases 1 theta 108 indefinite lower None
+Resolved Full_108-13 1 bases 18 theta 54 indefinite lower None
+Resolved Full_108-13 8 bases 18 theta 54 indefinite lower None
+Resolved Full_108-13 9 bases 153 theta 27 indefinite lower None
+Resolved Full_108-13 16 bases 18 theta 36 indefinite lower None
+Resolved Full_108-13 128 bases 18 theta 54 indefinite lower 100.23348751765774
+Resolved Full_108-13 2048 bases 18 theta 54 indefinite lower 92.75674450728854
+Resolved Full_108-13 129023 bases 153 theta 2 indefinite lower 54.97056274847714
+Resolved Full_108-13 130943 bases 153 theta 2 indefinite lower 49.0
+Resolved Full_108-13 131055 bases 153 theta 3 indefinite lower None
+Resolved Full_108-13 131062 bases 816 theta 4 indefinite lower None
+Resolved Full_108-13 131063 bases 153 theta 2 indefinite lower None
+Resolved Full_108-13 131070 bases 153 theta 2 indefinite lower None
+Resolved Full_108-13 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_108-24 0 bases 1 theta 108 indefinite lower None
+Resolved Full_108-24 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_96-49 0 bases 1 theta 96 indefinite lower None
+Resolved Full_96-49 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_96-60 0 bases 1 theta 96 indefinite lower None
+Resolved Full_96-60 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_108-38 0 bases 1 theta 108 indefinite lower None
+Resolved Full_108-38 4 bases 18 theta 36 indefinite lower None
+Resolved Full_108-38 131067 bases 153 theta 3 indefinite lower None
+Resolved Full_108-38 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_96-111 0 bases 1 theta 96 indefinite lower None
+Resolved Full_96-111 131071 bases 18 theta 1 indefinite lower None
+Resolved Full_96-117 0 bases 1 theta 96 indefinite lower None
+Resolved Full_96-117 16 bases 18 theta 48 indefinite lower None
+Resolved Full_96-117 131055 bases 153 theta 2 indefinite lower None
+Resolved Full_96-117 131071 bases 18 theta 1 indefinite lower None
+TOTAL schemes 430 masks 8029752 bases 205393114823 nonsingular 67703058796 psd 30020268459 wide 4907253105
+Full schemes 430 masks 8029752 bases 205393114823 nonsingular 67703058796 psd 30020268459 wide 4907253105
+Others schemes 0 masks 0 bases 0 nonsingular 0 psd 0 wide 0
+3 schemes 22 masks 88 bases 220 nonsingular 198 psd 198 wide 0
+4 schemes 8 masks 64 bases 280 nonsingular 224 psd 212 wide 0
+5 schemes 28 masks 448 bases 3528 nonsingular 2582 psd 2260 wide 0
+6 schemes 33 masks 1056 bases 15246 nonsingular 10841 psd 8643 wide 0
+7 schemes 23 masks 1472 bases 39468 nonsingular 23113 psd 18442 wide 0
+8 schemes 28 masks 3584 bases 180180 nonsingular 101683 psd 72139 wide 2
+9 schemes 30 masks 7680 bases 729300 nonsingular 380325 psd 254442 wide 9
+10 schemes 39 masks 19968 bases 3602742 nonsingular 1923325 psd 1148655 wide 161
+11 schemes 22 masks 22528 bases 7759752 nonsingular 3253940 psd 2094270 wide 1211
+12 schemes 39 masks 79872 bases 52731042 nonsingular 25504261 psd 13879648 wide 24455
+13 schemes 15 masks 61440 bases 78004500 nonsingular 28347589 psd 17447911 wide 56276
+14 schemes 32 masks 262144 bases 641865600 nonsingular 256061739 psd 133322805 wide 1600318
+15 schemes 24 masks 393216 bases 1861410240 nonsingular 697740078 psd 358698345 wide 9396314
+16 schemes 31 masks 1015808 bases 9316746045 nonsingular 3275429650 psd 1571930827 wide 74973637
+17 schemes 18 masks 1179648 bases 21002455980 nonsingular 6540132730 psd 3276600397 wide 282272061
+18 schemes 38 masks 4980736 bases 172427570700 nonsingular 56874146518 psd 24644789265 wide 4538928661
+CPU Control mask 1 theta 28 indefinite bases 1 cost minus theta -0.813068228783
+CPU Full_60-5 mask 3 theta 5 indefinite bases 1 cost minus theta 20.9569219382
+CPU Full_42-1 mask 12 theta 3 indefinite bases 2 cost minus theta 2.15315247263
+CPU Full_102-2 mask 12 theta 3 indefinite bases 4 cost minus theta 2.15315247263
+CPU Full_54-5 mask 28 theta 3 indefinite bases 4 cost minus theta 2.15315247263
+CPU Full_108-15 mask 19 theta 27 indefinite bases 30 cost minus theta 0.129165124599
+CPU Full_96-204 mask 24 theta 24 indefinite bases 12 cost minus theta 0.856192998019
+CPU Full_72-42 mask 183 theta 12 indefinite bases 100 cost minus theta 1.93606559702
+CPU Full_96-74 mask 574 theta 3 indefinite bases 56 cost minus theta 2.15315247263
+CPU Full_90-6 mask 632 theta 15 indefinite bases 362 cost minus theta 1.92159313865
+CPU Full_64-10 mask 97 theta 20 indefinite bases 140 cost minus theta 2.15685424949
+CPU Full_72-47 mask 2935 theta 12 indefinite bases 806 cost minus theta 1.93606559702
+CPU Full_54-12 mask 4778 theta 3 indefinite bases 456 cost minus theta 2.15315247263
+CPU Full_108-23 mask 8135 theta 18 indefinite bases 2216 cost minus theta 2.12369149151
+CPU Full_72-30 mask 6495 theta 3 indefinite bases 2880 cost minus theta 2.15315247263
+CPU Full_72-27 mask 29274 theta 3 indefinite bases 1728 cost minus theta 2.15315247263
+GPU refusals 223 rechecked masks 30 replayed bases 2299
+PASS: 8 positive controls and exhaustive mask counts, no unresolved comparisons.

@@ -1,0 +1,9 @@
+device 4 NVIDIA H20-3e
+FLAG Control mask 1 failed 0/0 low 27.1869 high 28
+FLAG Full_96-60 mask 0 failed 0/18 low 1e+100 high 0
+FLAG Full_96-60 mask 131071 failed 18/0 low 1e+100 high 1
+FLAG Full_108-38 mask 0 failed 0/18 low 1e+100 high 0
+FLAG Full_108-38 mask 4 failed 0/1 low 1e+100 high 36
+FLAG Full_108-38 mask 131067 failed 1/0 low 1e+100 high 3
+FLAG Full_108-38 mask 131071 failed 18/0 low 1e+100 high 1
+seconds 278.49

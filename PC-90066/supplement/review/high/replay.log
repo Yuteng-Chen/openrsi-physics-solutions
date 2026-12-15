@@ -1,0 +1,16 @@
+UTC 2026-12-15T15:55:09Z
+Abelian invariant factor groups 199
+All orders match A000001; 918 nonabelian tables, 1117 total
+ranks 2 18 groups 816
+ranks 19 32 groups 276
+ranks 33 64 groups 25
+exhaustive 173 tables 29560930304 trials
+sampled 21 tables 88080384 trials
+sampled orders [64, 72, 81, 96, 108]
+PASS all 301 high-rank labels and all integer character identities
+1397843 checked 0 unresolved 8 controls 543 positive shifts
+473432068 mask trials including one control table, 432243 hits
+PASS all worker assignments, signs and recorded hit counts {True: 1469, False: 1396374}
+PASS exact hit multiset comparison at ranks 19 through 24 and all sampled ranks
+CPU mask trials excluding control 473432064 hits 432242
+UTC 2026-12-15T15:56:32Z
