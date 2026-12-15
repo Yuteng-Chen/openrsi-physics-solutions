@@ -1,0 +1,3 @@
+# Technical record
+
+[events.jsonl](events.jsonl) contains selected timestamped shell inputs and outputs from the Codex session for the product argument. Commands are shown relative to this directory. The record includes the initial proof, the later extension, the Lean kernel checks and the independent example. Collection events hold output from asynchronous runs. Wrappers, process identifiers, private conversation, unrelated tasks, account details and publication steps are omitted. These are selected excerpts. See [the earlier technical record](../../supplement/trace/README.md) for the underlying one-copy computations.
