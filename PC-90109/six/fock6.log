@@ -1,0 +1,11 @@
+2026-12-16T04:16:12Z
+Python 3.12.16
+$ python3 -B fock6.py
+input norm squared 150
+unnormalized output {(0, 3, 3, 0, 2): 25, (1, 2, 2, 1, 2): -75, (2, 1, 1, 2, 2): 75, (3, 0, 0, 3, 2): -25}
+normalized probability polynomials without common factor (1-eta)/5^5
+entangled {2: 600}
+identical {5: 720, 0: 120}
+PASS  optimum ratio fifth power 3 exceeds 4/3
+20737c90c294093f40a517c63547d49563bfe225b5ab063c71bae66a2e02d1b5  fock6.md
+1c0cd87901502b89eb1bb231d155b2a915b86903e57d408416ad52e2aac7b3e7  fock6.py

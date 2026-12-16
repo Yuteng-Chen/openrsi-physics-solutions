@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142C44}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A64B16}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Optimal entanglement-enhanced bunching in Fourier interferometers with one auxiliary photon},
+pdfsubject={Physics Commons PC-90109, partial result}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PC-90109}
+\fancyhead[R]{\small\sffamily\color{ink}Fourier interferometers with one auxiliary photon}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Physics Commons\quad PC-90109\quad $\cdot$\quad Solver technical note}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.7pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\subheading}[1]{\subsection[#1]{\color{ink}#1}}
+\allowdisplaybreaks[2]\raggedbottom
+\setlength\emergencystretch{2em}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} QUANTUM OPTICS\quad / \quad SOLVER TECHNICAL NOTE\hfill 16 DECEMBER 2026\par}
+\vspace{3mm}
+{\color{ink}\raggedright\noindent\LARGE\bfseries Optimal entanglement-enhanced bunching in\\Fourier interferometers with one auxiliary photon\par}
+\vspace{2mm}
+{\noindent\large Submitter: Yuteng Chen\par}
+{\noindent\sffamily\small Nanyang Technological University\par}
+\vspace{4mm}
+\hrule
+\begin{abstract}
+With one photon at each occupied input, how much can internal entanglement enhance the probability that all photons exit in two specified modes? We extend Schubr's spectrum for a two-mode circulant to the interferometers of Pioge, Cerf and Novo by adjoining a single auxiliary input. For $n=q+1$ photons we give the full spectrum, including multiplicities at arbitrary internal dimension. The optimum is asymptotic to $q/(e\log q)$ and is attained with two internal levels. At six photons the optimum is $3^{1/5}$, strictly above the two-vertical-photon optimum $(4/3)^{1/5}$. We give an explicit attaining state and a direct calculation of its output. In the product-state problem we certify the opposite behavior on the five- and six-site families, even after diagonal scaling and nonnegative diagonal additions. These exclusions leave the threshold for arbitrary interferometers open.
+\end{abstract}
+\heading{The question and the device}
+Pioge, Cerf and Novo \cite[Sec.~V, following Eq.~(73)]{pcn} ask whether their family of internal states maximizes the enhancement in their interferometers. Their construction uses two vertically polarized photons and yields $2/(q^2-1)^{1/q}$. We find that higher polarization occupations give strictly larger values for every $q\ge5$. This comparison optimizes the same observable over the same transmittances.
+
+There is one auxiliary input $A$ and a ring of $q\ge 2$ inputs indexed by $0,\ldots,q-1$. Set $n=q+1$, $\zeta=\exp(2\pi i/q)$. With transmittance $0\le t<1$, the accepted spatial columns are those of $VD$, where
+\[
+ v_A=(1,0)^{\mathsf T},\qquad
+ v_j=(\sqrt t,\zeta^j)^{\mathsf T},\qquad
+ D=\operatorname{diag}(\sqrt{1-t},1/\sqrt q,\ldots,1/\sqrt q).
+\]
+The two rows of $VD$ are orthonormal. We collect all events in which every photon exits in these two rows, without conditioning on anything else. Suppress the common probability factor $|\det D|^2=(1-t)/q^q$ and put $G=V^*V$. For identical photons the unscaled output polynomial is $X\prod_j(\sqrt t\,X+\zeta^jY)$. Only the two extreme terms survive. Weighting each squared coefficient by the occupation factorials gives $\per G=q!(1+nt^q)$. At $t=1$ the auxiliary column vanishes and the physical ratio is undefined.
+
+\heading{Spectrum and optimal ratio}
+For a spatial matrix $H$ write
+\[
+ M(H)=\sum_{\pi\in S_n}\left(\prod_i H_{i,\pi(i)}\right)U_\pi,\quad
+ U_\pi|b_1,\ldots,b_n\rangle=|b_{\pi(1)},\ldots,b_{\pi(n)}\rangle .
+\]
+If $\rho$ is the internal state on $(\mathbb C^d)^{\otimes n}$, the acceptance probability is $\operatorname{tr}(\rho M(D^*GD))$. Indeed the squared projected amplitude contains a double sum over assignments of occupied ports to particle slots. Distinct input ports give the bosonic normalization $1/n!$ for the squared norm. Each relative permutation occurs $n!$ times and gives the displayed product of overlaps and the internal permutation. This gives the convention of \cite[Eq.~(12a)]{schubr} and extends to mixtures by linearity. In each term diagonal congruence contributes $|\det D|^2$. On an internal product with Gram matrix $S$, the unscaled expectation is $\per(G\circ S)$.
+
+\begin{theorem}[Spectrum with multiplicities]\label{spec}
+For $d\ge2$, the nonzero eigenvalues of $M(G)/q!$ are the nonzero entries in the list below. The index $r$ labels the corresponding representation.
+\begin{align}
+ &1+nt^q\quad (r=0),\qquad 1\quad(r=1),\qquad a_{k,r}t^k,\quad
+ 1\le k<q,\quad 1\le r\le\min(k+1,q-k),\label{list}\\
+ &a_{k,r}=\frac{q\binom q{r-1}}{k(q-k)\binom qk}
+ \big[(q+1)k-(r-1)(q-r+1)\big].\label{coeff}
+\end{align}
+Write $B_{-1}=0$ and $B_j=\binom{d+j-1}j\binom{d+n-j-1}{n-j}$. Count each nonzero entry with multiplicity $B_r-B_{r-1}$ and add multiplicities at coincidences. The remaining eigenvalues, up to dimension $d^n$, are zero. For $d=1$ only the scalar $1+nt^q$ occurs.
+\end{theorem}
+
+\begin{theorem}[Optimization]\label{best}
+For any $d\ge2$ let $R_q$ be the optimum over internal density operators and $0\le t<1$, relative to identical photons at the same $t$. Put $r_k=\min(k+1,q-k)$. Then
+\begin{equation}\label{opt}
+R_q=\max\left\{1,\ \max_{1\le k<q}
+ a_{k,r_k}\frac{q-k}{q}\left(\frac{k}{(q+1)(q-k)}\right)^{k/q}\right\},
+ \qquad R_q\sim\frac{q}{e\log q}.
+\end{equation}
+For $q\ge5$, no state in the two-vertical-photon sector attains $R_q$. At $q=5$ the maximum is $3^{1/5}$ at $t=9^{-1/5}$.
+\end{theorem}
+
+The dimension in the first theorem counts tensor words on the occupied input ports. In the regular representation (Schur power matrix), the multiplicity per listed entry instead equals $\binom nr-\binom n{r-1}$ and the total dimension is $n!$. We take $\binom n{-1}=0$. The optimum for $d=1$ is one. No statement about efficient state preparation or a large absolute success probability follows from a growing ratio.
+
+\subheading{Relation to prior work}
+The five-site case is known. Tran \cite[p.~13]{tran} gives the Schur spectrum in a different variable. For $q=4$, his variable $c=1/t$ and a factor $t^4$ give the unscaled nonzero entries $24+120t^4,24,40t,64t,40t^2,112t^2,120t^3$, with the endpoint obtained by continuity. Schubr \cite[Theorem 11.6]{schubr} diagonalizes the ring without the auxiliary input. Equation~\eqref{ring} below is his result. Our spectral contribution is the transition from $q$ to $q+1$ sites and its consequences for the optimum. Schubr's Theorem 1.9 also gives $21/15=7/5$ with a different six-site Gram matrix built from three orthogonal pairs. Hence $3^{1/5}$ is specific to the stated device family. We keep its geometry fixed when optimizing over $t$ and the internal state. Other rank-two geometries can give much larger ratios \cite{fixed,compounds}. The claims here concern neither unrestricted rank-two growth nor the multiple-occupancy setup in Section VI of \cite{pcn}.
+
+\heading{Proof of the spectral formula}
+On a ground set of size $N$, let $L_{j,m}$ have rows indexed by $m$-subsets and columns by $j$-subsets, with entries one for containment and zero otherwise. Use zero for out-of-range inclusion maps. Write $U$ for raising by a single element and $D_0=U^*$ for lowering. On level $j$, $D_0U-UD_0=(N-2j)I$ by counting. Hence raising is injective below the middle. For $r\le N/2$ the space $\mathcal H_r=\ker D_0$ has dimension $d_r(N)=\binom Nr-\binom N{r-1}$, with $\binom N{-1}=0$. Applying the commutator repeatedly gives
+\[
+ L_{r,m}=U^{m-r}/(m-r)!,\qquad
+ \|L_{r,m}h\|^2=\binom{N-2r}{m-r}\|h\|^2\qquad(h\in\mathcal H_r).
+\]
+For $0\le r\le\min(m,N-m)$ these images are mutually orthogonal by lowering and their dimensions sum to $\binom Nm$. Each is an irreducible complex permutation-group module and they are pairwise inequivalent. Indeed a commuting matrix is constant on orbits of ordered pairs of $m$-sets, indexed by intersection size. Its algebra therefore has dimension $1+\min(m,N-m)$, already exhausted by the displayed orthogonal projections. The normalized inclusion maps identify the same module across levels using real orthonormal bases. The middle level contains all these types, so different indices also stay inequivalent across levels.
+
+Put $x=\bigotimes_i v_i$. The permutation weight is $\langle x,U_\pi x\rangle$. Index a binary tensor word by the sites in its first component. Its amplitudes are supported in levels $m=k+1$, $0\le k\le q$, with the pole (the auxiliary site) present. Up to a constant phase the level vector is $t^{k/2}\iota\psi_k$, where $\iota$ adjoins the pole and
+\[
+ (\psi_k)_K=\zeta^{-\sum_{a\in K}a},\qquad K\subseteq\{0,\ldots,q-1\},\quad |K|=k.
+\]
+Write $z_{k,r}$ for the coordinates of the $r$-projection of $\iota\psi_k$ in the identified level module on $n$ sites. Matrix coefficient orthogonality gives the block of $M(G)$ on every copy of that module as
+\[
+ \frac{n!}{d_r(n)}\sum_k t^k\overline{z_{k,r}}\,z_{k,r}^{\mathsf T}.
+\]
+Indeed the representation matrices in these bases are real orthogonal, and summing the products of two entries gives $n!/d_r(n)$ times the two index deltas. One may replace $\pi$ by $\pi^{-1}$ in both factors of the sum to use ordinary representations. Every other irreducible block vanishes. On the displayed vectors the one-step ring rotation acts by $\zeta^{-k}$ under the stated convention, so these coordinate vectors are orthogonal for different $k$, except possibly at $k=0,q$. The level with $k=q$ is trivial. At $k=0$ one subset has unit amplitude and its projections have squared norms $1/n$ at $r=0$ and $q/n$ at $r=1$. This yields the first two entries. The two-level tensor space already contains every type listed, via its binary occupation sectors. In the regular representation each type occurs as many times as its dimension, by the character of the regular action. A branch with $1\le k<q$ is attained by normalizing the complex conjugate of the corresponding projected vector in that level.
+
+\subheading{The ring spectrum from Schubr's Theorem 11.6}
+Delete the auxiliary column. The remaining $q$-site Gram matrix divided by $1+t$ is the two-mode circulant of Schubr \cite[Theorem 11.6, Eq.~(11b)]{schubr} with $x=t/(1+t)$, $y=1/(1+t)$ and the inverse primitive root. Indeed its entries are $(t+\zeta^{b-a})/(1+t)$. The convention for that theorem marks the $y$ factors, so its subset size is $q-k$ when ours is $k$. Complementation and complex conjugation preserve the squared projection norms.
+
+For $1\le k<q$ let $w_j$ be the squared norm of the projection of $\psi_k$ onto type $j$ on the ring, before applying $\iota$. Set $\kappa=\min(k,q-k)$. Writing $(a)_{\underline{b}}=a!/(a-b)!$ for a falling factorial, the ring formula in our notation is
+\begin{equation}\label{ring}
+ \frac{w_j}{d_j(q)}
+ =\frac{q}{q-j}
+   \frac{(\kappa-1)_{\underline{\kappa-j}}}{(q-j-1)_{\underline{\kappa-j}}}
+ =\frac{q\binom{q-1}{j-1}}{(q-k)\binom{q-1}{k-1}},
+ \qquad 1\le j\le\kappa .
+\end{equation}
+To check the last equality, both expressions simplify to
+$q(\kappa-1)!(q-\kappa-1)!/[(j-1)!(q-j)!]$.
+Other types have zero weight. The trivial component vanishes by the elementary symmetric functions of the roots of unity. Appendix A gives a derivation of this known identity by inclusion matrices.
+
+Schubr's ring has no enhancement even for entangled inputs. The next step computes how the extra site changes these known weights. The new column is supported in the first output alone and is fixed by the rotation of the other $q$ inputs.
+\subheading{Adjoining the auxiliary input}
+
+A ring component $L_{r,k}h$ with $h\in\mathcal H_r$ splits into levels of representation type $r,r+1$ on $n$ sites, in squared norm proportions
+\[
+ \frac{k-r+1}{q+1-2r},\qquad\frac{q-k-r}{q+1-2r}.
+\]
+To see this, extend $h$ by zero on subsets containing the pole, calling the result $\tilde h$. It is harmonic on $n$ sites. Also $\iota h-U\tilde h/(q+1-2r)$ is harmonic there by lowering. Apply $L_{r+1,k+1}$ on $n$ sites to this decomposition of $\iota h$. The type $r$ component is $(k-r+1)L_{r,k+1}\tilde h/(q+1-2r)$, giving the stated proportion by the norm identity. When two distinct ring types contribute to a common final type their images are orthogonal by inequivalence under ring permutations. Consequently
+\[
+ \|z_{k,r}\|^2=\frac{k-r+1}{q+1-2r}w_r+
+ \frac{q-k-r+1}{q+3-2r}w_{r-1},
+\]
+where an unavailable first summand is omitted, including when $2r=q+1$. Substituting the formula for $w$ and multiplying by $n/d_r(n)$ gives $a_{k,r}$ above. In the boundary case $2r=q+1$ one has $k=r-1$ and the second summand alone gives $a_{k,r}=q$.
+
+As an example, take $q=5,k=2$. Schubr's factor $5/3$ times $d_2(5)=5$ gives $w_2=25/3$. Half of this weight enters the new type $3$, giving $a_{2,3}=6(25/6)/d_3(6)=5$. Thus the auxiliary input produces the branch responsible for the six-photon optimum.
+\subheading{Multiplicity and rank}
+Put $\mu_r=B_r-B_{r-1}$ as in Theorem~\ref{spec}. An equivariant map from the permutation module of $r$-subsets to the internal tensor space is determined by the image of one fixed subset. This image can be any vector invariant under $S_r\times S_{n-r}$, since transporting an invariant vector by a permutation is independent of the transport chosen. Its dimension is $B_r$ by counting label histograms separately within and outside the subset. The module of $r$-subsets contains each type from zero through $r$ once by the subset decomposition. Subtracting the previous count gives $\mu_r$ copies of type $r$ in the internal tensor space. The coefficient operator vanishes on other irreducible types by orthogonality.
+
+For $t>0$ each type $r\ge1$ has one nonzero direction per $r-1\le k\le q-r$ in each copy, including the constant direction when $r=1$. The count is $n+1-2r$. The bracket in the numerator is positive since $r-1\le k$ and $q-r+1\le q$. Distinct $k$ are distinguished by the cyclic shift even if numerical eigenvalues agree. The trivial type contributes one direction since both endpoint components are on its unique line. Hence the rank is
+\[
+ \sum_{r=0}^{\lfloor n/2\rfloor}(n+1-2r)\mu_r-n\mu_0
+ =\sum_{j=0}^n\binom{j+d-1}j\binom{n-j+d-1}{n-j}-n\mu_0.
+\]
+The convolution counts degree-$n$ monomials in $2d$ variables. At $t=0$ only the symmetric and constant terms survive, giving $B_1$.
+
+\heading{Optimization over internal states and transmittance}
+At fixed $t$, a largest eigenvalue is attained by a pure state. Theorem~\ref{spec} reduces the optimization to a finite collection of functions. The coefficients strictly increase with $r$ for fixed $k$. For $s=r-1\ge1$, the difference $a_{k,r}-a_{k,r-1}$ has the sign of
+\[
+ (q-2s+1)\big[(q+1)k-s(q-s+1)\big]>0
+\]
+since $s\le k$ and $r\le n/2$. At the largest allowable $r$, the coefficient is $q(k+1)/(q-k)$ for $k\le(q-1)/2$ and $q[1+(2k+1-q)/(k(k+1))]\le q+1$ for $k\ge q/2$. In the second case the inequality follows from $(q-k)(q-k-1)\ge0$.
+
+The normalized branch $a_{k,r}t^k/(1+nt^q)$ peaks at $t^q=k/[n(q-k)]<1$. Substitution gives \eqref{opt}. For $k\le(q-1)/2$ its best value is
+\[
+ (k+1)\left(\frac{k}{(q+1)(q-k)}\right)^{k/q}
+ \le (k+1)e^{-k\log(q+1)/q}\le \frac{q e^{\log(q+1)/q}}{e\log(q+1)}.
+\]
+Choosing $k\sim q/\log q$ attains the asymptotic equivalent $q/(e\log q)$. For $k\ge q/2$ at the optimizing $t<1$ the value is bounded by $(q+1)t^{q/2}/(1+(q+1)t^q)\le\sqrt{q+1}/2$. The full optimum over this device family and arbitrary internal states is therefore asymptotic to $q/(e\log q)$.
+
+\subheading{Why two vertical photons cannot be optimal for any \texorpdfstring{$q\ge5$}{q >= 5}}
+In the two-V sector the two-subset decomposition contains only $r=0,1,2$. For fixed $k$ the coefficients strictly increase with $r$. For $1\le k\le j=\lfloor(q-1)/2\rfloor$ the best branch has $r=k+1$ and peak
+\[
+ P_k=(k+1)\left(\frac{k}{n(q-k)}\right)^{k/q}.
+\]
+We have $P_2>P_1>1$. Indeed
+\[
+ (P_2/P_1)^q=(3/2)^q\frac{4(q-1)}{(q+1)(q-2)^2}>1,\qquad P_1^q=\frac{2^q}{q^2-1}>1.
+\]
+Here $(q+1)(q-2)^2<q^2(q-1)$, while $(3/2)^q>q^2/4$ and $2^q>q^2$ follow by induction from $q=5$, since $(1+1/q)^2\le36/25<3/2$.
+
+For $k>j$, all $a_{k,r}\le n$. Thus the peaks are at most $\sqrt n/2$ by $nt^{q/2}/(1+nt^q)\le\sqrt n/2$ on $0\le t<1$. For odd $q$,
+\[
+ 2q\log(2P_j/\sqrt n)=\log n-(q-1)\log(1+2/(q-1))>\log n-2 .
+\]
+For even $q$,
+\[
+ q\log(2P_j/\sqrt n)=\log n-q\log(1+1/q)
+ -\tfrac{q-2}{2}\log(1+4/(q-2))>\log n-3.
+\]
+Both bounds are positive for $q\ge20$. For $5\le q\le19$, the script \texttt{direct/fock\_gram.py} checks that $P_j$ exceeds every peak with $k>j$ directly by comparing the rational numbers
+\[
+ \left(a_{k,r}(q-k)/q\right)^q\left(\frac{k}{n(q-k)}\right)^k.
+\]
+The constant symmetric ratio and the branch $1/(1+nt^q)$ are at most one. Every global maximizer among branches therefore has $2\le k\le j$ and $r=k+1\ge3$. There are finitely many branches at each size, which gives the strict gap. The comparison concerns optimized ratios. It does not assert a strict gap at every fixed setting, or any enhancement by product inputs.
+
+\heading{Six photons and an explicit maximizing state}
+For $q=5$, the following coefficients multiply $t^k/(1+6t^5)$ in the ratio. The symmetric line has ratio one. Dashes denote absent branches.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$\\
+\midrule
+$r=1$ & 1 & $3/2$ & 1 & $3/2$ & 6\\
+$r=2$ & --- & $5/2$ & $10/3$ & $35/6$ & ---\\
+$r=3$ & --- & --- & \textbf{5} & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{opt} the fifth power of a nonconstant branch peak is
+$[a_{k,r}(5-k)/5]^5[k/(6(5-k))]^k$.
+The maximum is 3 at $(2,3)$ and the maximum for $r\le2$ is $4/3$ at $(1,2)$. The latter agrees with \cite[Eq.~(72)]{pcn}. The construction below provides a separate calculation using only output amplitudes.
+
+\subheading{A three-H, three-V input}
+Use the five ring ports $0,\ldots,4$ and the auxiliary port $A$. Write $|J\rangle$ for the word with V at $J$ and H elsewhere. Put $z=e^{2\pi i/5}$, $a=z^i$, $b=z^j$, $J_{ij}=\{A,i,j\}$, and
+\[
+ w(a,b)=ab\left(2-(a/b)^2-(b/a)^2\right).
+\]
+Take the input
+\[
+ |\psi\rangle=\frac1{\sqrt{150}}\sum_{i<j} w(a,b)
+ (|J_{ij}\rangle-|J_{ij}^c\rangle).
+\]
+Indeed $w(a,a)=0$ and $w$ is symmetric. By summing over all ordered pairs of fifth roots and retaining only powers divisible by five, $2\sum_{i<j}|w(a,b)|^2=25\cdot6=150$.
+
+Denote creation variables for output $0H,1H,0V,1V$ by $x,y,u,v$. Write $s=\sqrt{t}$. Strip off the common amplitude $\sqrt{1-t}/5^{5/2}$. Restricted to the two accepted modes the auxiliary maps H to $x$ and V to $u$, and ring port $j$ maps H to $sx+z^jy$ and V to $su+z^jv$. Denote the resulting map by $F$. A monomial in these variables has squared Fock norm the product of its exponent factorials.
+
+For one pair write $C$ for the three remaining ring phases. Then
+\[
+ F_{ij}=F|J_{ij}\rangle=u(su+av)(su+bv)\prod_{c\in C}(sx+cy).
+\]
+The complement exchanges $x\leftrightarrow u$ and $y\leftrightarrow v$. The output of the unnormalized state is their antisymmetric weighted sum. Shifting all ring indices by one multiplies each contribution of total $y,v$ degree $r$ by $z^{2+r}$, including the factor from $w$. Thus $r=3$ is the only surviving degree and every term carries $s^2=t$. There are three photons of each polarization. Antisymmetry reduces the four possible monomials to two coefficients.
+
+\noindent The coefficient of $x^3v^3$, divided by $t$, is $-\sum_{i<j}w(a,b)/(ab)=-25$ since $\prod_{c\in C}c=1/(ab)$.
+\noindent The coefficient of $x^2yuv^2$, divided by $t$, is
+\[
+ \begin{aligned}\sum_{i<j}w(a,b)\left[ab\sum_{c\in C}c-(a+b)\sum_{\{c,d\}\subset C}cd\right]
+ \\{}=-\sum_{i<j}w(a,b)(a+b)^3=75 .\end{aligned}
+\]
+Here the two elementary sums over $C$ are $-(a+b)$ and $a^2+ab+b^2$. In $w(a,b)(a+b)^3$ the only terms with both exponents divisible by five are $-3a^5-3b^5$, and the unordered sum is half the ordered sum.
+
+Consequently
+\[
+ \sqrt{150}F|\psi\rangle=-25t(xv-yu)^3 .
+\]
+Each of the four monomials in the binomial expansion contributes $36$ to the squared norm. The resulting probability is therefore $600t^2(1-t)/5^5$. The same calculation for identical H photons gives $x\prod_{j=0}^4(sx+z^jy)=s^5x^6+xy^5$, hence baseline probability $(120+720t^5)(1-t)/5^5$.
+
+\subheading{Comparison of optimized ratios}
+
+For $0\le t<1$ the ratio is $5t^2/(1+6t^5)$. Its derivative has the sign of $1-9t^5$ in the interior. The maximizing $t=9^{-1/5}$ gives $3/9^{2/5}=3^{1/5}$. Its fifth power is $3$, whereas $2/24^{1/5}$ from \cite[Eq.~(72)]{pcn} has fifth power $4/3$. The input therefore attains the optimum from Section 5.
+
+\heading{Product inputs at five and six sites}
+The Physics Commons problem \cite{pc} asks for the minimum photon number at which a product of internal states can beat identical photons. The spectral optimization above allows entanglement. We now address the product problem for precisely the device families at $q=4,5$, including their diagonal extensions. The arguments use finite exact certificates.
+
+\begin{proposition}\label{prod}
+For $q=4,5$ let $H=D^*G(t)D+\Delta$ for any complex diagonal $D$, nonnegative diagonal $\Delta$ and $t\ge0$. For every complex correlation matrix $S$,
+\[
+ \per H-\per(H\circ S)\ \ge\
+ c_q t^q|\det D|^2\left(1-\prod_{j\ne A}|S_{Aj}|^2\right),
+ \qquad c_4=8,\quad c_5=2.
+\]
+For $t>0$ and nonsingular $D$, equality of the two permanents is equivalent to $\operatorname{rank}S=1$. Even when the ring photons are mutually entangled, no enhancement is possible for a density operator separable across the auxiliary versus ring cut.
+\end{proposition}
+
+The probability interpretation assumes $H\preceq I$. For example $q=5,t=9^{-1/5}$ has an entangled optimum strictly larger than one yet excludes enhancement by all product inputs. These results also cover full-rank perturbations by positive diagonal additions. The families in Zhang and Cui \cite{bases} contain two or three orthogonal pairs before the perturbation step. For $0<t<1$ every off-diagonal entry of $G$ is nonzero, since the ring factors are $t+\zeta^{j-i}$ and the auxiliary factors are $\sqrt t$. Relabelling, diagonal congruence and diagonal addition preserve any missing off-diagonal entry. This distinguishes the exact families. We make no disjointness claim for perturbation neighborhoods.
+
+\subheading{Compression with a fixed auxiliary state}
+For a pure product across this cut choose a common basis taking the auxiliary state to label zero. Common basis changes commute with every permutation. Compress to words with the auxiliary letter fixed to zero. The number of occurrences of each label is preserved. For each total multiplicity $m$ of zero it suffices to consider the block in which the remaining letters are all distinct. Indeed, refine repeated nonzero letters into distinct copies and send a word to the normalized sum of all its refinements. The number of refinements is constant within the sector and these sums have disjoint supports. This isometry intertwines the permutations before compression and preserves the auxiliary constraint. The same proof without a fixed letter reduces an unrestricted block to words with all letters distinct.
+
+For $G$ the constant word has eigenvalue $\per G$. The finite test below proves that each compressed block with $1\le m<n$ is bounded above by $(\per G-c_qt^q)I$. This suffices for a pure input across the cut and hence for mixtures. On a product of individual photons the squared constant component is exactly $\prod_{j\ne A}|S_{Aj}|^2$. If each modulus is one, all rays agree by equality in Cauchy--Schwarz, and conversely. To extend the estimate use
+\[
+ M(H)=\sum_{J\subseteq[n]}
+ \left(\prod_{j\in J}|D_{jj}|^2\prod_{i\notin J}\Delta_{ii}\right)
+ M(G[J])\otimes I_{J^c}.
+\]
+Indeed each diagonal contribution fixes its site. The same expansion holds for the permanent. The full-set term supplies the displayed gap. On proper subsets retaining the auxiliary the same compression works with zero gap. A subset entirely on the ring requires an unrestricted operator bound because its reduced state can be entangled. These smaller cases are checked separately. Empty and singleton cases are identities.
+
+\subheading{Certificate of positivity for the continuum}
+For each block put the claimed upper bound times identity minus the block into the polynomial $C(t)=\sum_{j=0}^q C_jt^j$. Ring transitions contribute $t+\zeta^{b-a}$, and a moved auxiliary gives a pair of $\sqrt t$ factors. Thus permutation expansion uses cyclotomic integers. For each consecutive pair of rational endpoints $a/b,c/d$ substitute $t=(a+cx)/(b+dx)$ and multiply by $(b+dx)^q$. Test every matrix coefficient in $x$ for positive semidefiniteness. This suffices by nonnegative summation for $x\ge0$ and continuity at endpoints. The symbol $\infty$ represents $1/0$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Blocks & Endpoints\\ \midrule
+Five sites and subsets & $0,1/2,2/3,3/4,1,\infty$\\
+Six sites & $0,1/2,3/5,5/8,7/11,9/14,2/3,3/4,1,\infty$\\
+Proper subsets of six & $0,1/2,1,2,\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At five sites \texttt{five/verify5.py} realifies Gaussian integer matrices, applying fraction-free symmetric elimination with nonnegative pivots and zero remaining row at a zero pivot. It checks both the auxiliary and one ring anchor, and unrestricted proper subsets. The 38 blocks give 950 coefficient tests. At six sites \texttt{six/verify6.py} uses cyclic symmetry to cover the subsets. The five full compressed dimensions are $120,120,60,20,5$. The 26 blocks give 671 tests after reuse of duplicate weights within each block.
+
+For small six-site blocks, for an entry $f=\sum_{l=0}^4 f_l\zeta^l$ take the four-by-four matrix with entries $\operatorname{Tr}(\zeta^{j-i}f)=5f_{i-j\bmod5}-\sum_l f_l$ for $0\le i,j<4$. The trace form is congruent to the direct sum of the four embeddings by the invertible embedding matrix. For dimension at least 60 the whole pentagon is present. Multiply ring indices by $a=1,2,3,4$ modulo five and use the four columns $\sum_a\zeta^{ka}e_{a w}$, $0\le k<4$, on each four-word orbit of $w$. This is an invertible Vandermonde transformation. Singleton orbits stay unchanged. The script checks orbit sizes and verifies integrality of the transformed entries by equality of the four nonconstant cyclotomic coefficients. For a real symmetric matrix $B$ all coefficients of $\det(xI+B)$ are nonnegative exactly when $B\succeq0$, since a negative eigenvalue would give a positive root. The calculation uses integer characteristic polynomials. Intermediate fixed-width bounds are documented in \texttt{six/proof.md}. This completes the certificate for Proposition~\ref{prod}.
+
+The supplementary files give additional checks and stronger statements. In particular, \texttt{five/five.md} gives a separate witness for mixtures of states positive under partial transpose across possibly different cuts. The argument for Proposition~\ref{prod} is independent of that witness. The unrestricted five- and six-photon product question remains open.
+\appendix\clearpage\heading{An alternative calculation of the ring weights}
+We include a second derivation of Schubr's ring factor \eqref{ring}. The root-of-unity phase sum also appears in \cite[proof of Theorem 11.6]{schubr}. Here we recover the weights by projecting the inclusion moments. The factorials in the terminating sum are rising factorials.
+
+
+Fix $1\le k<q$ and first use $N=q$. Define $b_j=\|L_{j,k}^*\psi_k\|^2$. If $\omega_\ell$ is the sum of the phase products $\bar\psi_K\psi_{K'}$ over ordered pairs at distance $\ell=k-|K\cap K'|$, then
+\[
+ \omega_\ell=(-1)^\ell\frac{q}{q-\ell}\binom{q-\ell}{\ell}\binom{q-2\ell}{k-\ell}.
+\]
+Indeed the two disjoint differences give the coefficient of $X^\ell Y^\ell$ in $\prod_a(1+X\zeta^a+Y\zeta^{-a})$. The common part gives the final binomial. With $\alpha+\beta=1$, $\alpha\beta=XY$, this product is $\alpha^q+\beta^q-(-X)^q-(-Y)^q$ by factoring each term as $(\alpha+X\zeta^a)(1+(Y/\alpha)\zeta^{-a})$. The coefficient follows by the recurrence for $\alpha^q+\beta^q$.
+
+Rewriting the factorials in $\omega_\ell$ gives
+\[
+ \sum_j b_j u^j=\sum_\ell \omega_\ell(1+u)^{k-\ell}
+ =\frac q{q-k}[X^k](1+(1+u)X)^{k-1}(1+uX)^{q-k}.
+\]
+To check the coefficient representation above, expand $(1+uX)^{q-k}$ as $((1+(1+u)X)-X)^{q-k}$ and collect the powers of $-X$. Expanding the same expression in powers of $u$ and using Vandermonde's convolution gives $b_0=0$ and
+\[
+ b_j=\frac q{q-k}\binom{k-1}{j-1}\binom{q-k+j-1}{j}\quad (1\le j\le k).
+\]
+
+At level $r\le\min(k,q-k)$ the projector onto $\mathcal H_r$ is
+\[
+ P_r=\sum_{j=0}^r\frac{(-1)^{r-j}L_{j,r}L_{j,r}^*}{\binom{q-r-j+1}{r-j}}.
+\]
+It acts identically on $\ker D_0$. Lowering the expression gives zero because the coefficients $p_j$ satisfy $(q-r+1-j)p_j+(r-j)p_{j+1}=0$. Indeed $D_0 L_{j,r}=(q-r+1-j)L_{j,r-1}+L_{j-1,r-1}D_0$ by counting. Thus if $w_r$ is the squared norm of the projection of $\psi_k$ onto $L_{r,k}\mathcal H_r$, the norm identity and composition of inclusions give
+\[
+ w_r=\frac1{\binom{q-2r}{k-r}}
+ \sum_{j=1}^r\frac{(-1)^{r-j}\binom{k-j}{r-j}^2 b_j}{\binom{q-r-j+1}{r-j}}
+ = d_r(q)\frac{q\binom{q-1}{r-1}}{(q-k)\binom{q-1}{k-1}}.
+\]
+Here $w_0=0$ and unavailable indices have weight zero. For instance $L_{r,k}L_{j,r}=\binom{k-j}{r-j}L_{j,k}$ by counting the intermediate sets. For the final equality divide the sum by $b_r$ and set $i=r-j$. With rising factorials the remaining sum is
+\[
+ \sum_{i=0}^{r-1}\frac{(1-r)_i(k-r+1)_i(-r)_i}
+ {i! (q-2r+2)_i(k-q-r+1)_i}
+ =\frac{(q-r-k+1)_{r-1}(q-r+2)_{r-1}}
+ {(q-2r+2)_{r-1}(q-k+1)_{r-1}}.
+\]
+This is the terminating Pfaff--Saalschütz identity \cite{dlmf}. We derive the finite identity below.
+
+\subheading{The terminating sum}
+Let $m$ be a nonnegative integer and $d=1+a+b-c-m$. For generic parameters consider $P(z)=\sum_{i=0}^m(-m)_i(a)_i z^i/[i!(c)_i]$. The finite Vandermonde identity $P(1)=(c-a)_m/(c)_m$ follows by induction using Pascal's identity. Applying it also to the derivatives of $P$ gives the Taylor expansion at one
+\[
+ P(z)=\frac{(c-a)_m}{(c)_m}\sum_{j=0}^m
+ \frac{(-m)_j(a)_j(1-z)^j}{j!(d-b)_j}.
+\]
+Apply the linear functional sending $z^i$ to $(b)_i/(d)_i$. By the same Vandermonde identity it sends $(1-z)^j$ to $(d-b)_j/(d)_j$. Thus the transformed sum equals $(c-a)_m(d-a)_m/[(c)_m(d)_m]=(c-a)_m(c-b)_m/[(c)_m(c-a-b)_m]$. Rational identity extends the result wherever the original and final denominators are nonzero. Take $m=r-1$, $a=k-r+1$, $b=-r$, $c=q-2r+2$.
+
+\heading{Independent checks and disclosure}
+The exact branch formula \eqref{coeff} follows from the proof above. We performed additional tests so that the coefficients and the physical normalization can be checked by different computations. The subset recurrence in \texttt{spectrum.py} and \texttt{compare.py} agrees with all 87,021 nonconstant coefficients for $4\le q\le100$. On the overlapping range $2\le q\le100$, \texttt{schubr.py} starts from \cite[Eq.~(11b)]{schubr} and verifies all 87,025 coefficients after adjoining the auxiliary photon. A separate test computes the trace at each binary occupation number by summing products of complementary principal permanents. Successive trace differences recover 428 coefficients for $2\le q\le16$. Another test builds projected Fock polynomials directly in 61 occupation sectors, checking characteristic polynomials including multiplicities. This last calculation also tests the complex phase in the attaining input. The accompanying README describes the tested sectors, scripts, and exact-arithmetic dependencies. These finite comparisons do not substitute for the all-size proof.
+
+\paragraph{Contributions and AI use.} Yuteng Chen selected the problem and requested checks of the arguments and prior work. OpenAI Codex agents using GPT-6 developed the arguments, performed the literature search, wrote and executed the checks, and drafted the manuscript. The additional audits use different calculations within the same AI system. This manuscript has not undergone independent external peer review. The product-state exclusions are computer-assisted. No proof assistant is required or claimed.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{pcn} L. Pioge, N. J. Cerf and L. Novo.
+\emph{Entanglement-enhanced multimode boson bunching}.
+\href{https://arxiv.org/abs/2612.04308v1}{arXiv:2612.04308v1} (2026), Sections IV--VI and Appendix B.
+\bibitem{tran} H. A. Tran.
+\emph{A simple counterexample for the permanent-on-top conjecture}.
+Mathematical Inequalities \& Applications 25 (2022), 1--16.
+\href{https://files.ele-math.com/articles/mia-25-01.pdf}{doi:10.7153/mia-2022-25-01}.
+\bibitem{schubr} S. Schubr.
+\emph{Permanent-on-top: a sharp vertex-cover threshold, cycles, long paths, high girth, bases and circulants}.
+\href{https://research.luminaryoddities.org/LO-2026-0216/v/1/files/Permanent_On_Top_Vertex_Cover_Cycles_Girth_Circulants.pdf}{Luminary Oddities, LO-2026-0216, v1} (26 November 2026), pp.~3, 25--26, 40--44.
+\bibitem{fixed} \emph{Sharp exponential rates for permanent-on-top and anomalous boson bunching at fixed rank}.
+\href{https://doi.org/10.5281/zenodo.24550760}{Candidate manuscript, Zenodo 24550760} (2026).
+\bibitem{compounds} \emph{Growth of higher permanental compounds at fixed rank}.
+\href{https://doi.org/10.5281/zenodo.24551928}{Candidate manuscript, Zenodo 24551928} (2026).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/16.4\#E3}{Section 16.4, Eq.~(16.4.3)}, Pfaff--Saalschütz balanced sum.
+\bibitem{pc} C. Li.
+\emph{What is the minimum photon number for anomalous multimode bunching with product internal states?}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1237}{Physics Commons, PC-90109, proposal 1237} (2026).
+\bibitem{bases} X. Zhang and Z. Cui.
+\emph{Product-state bunching for three arbitrary qubit bases}.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1294}{Physics Commons, contribution 1294} (2026).
+\end{thebibliography}
+\end{document}

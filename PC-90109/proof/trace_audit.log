@@ -1,0 +1,16 @@
+q 2 polarization sectors 4 nonconstant branches 1
+q 3 polarization sectors 5 nonconstant branches 3
+q 4 polarization sectors 6 nonconstant branches 5
+q 5 polarization sectors 7 nonconstant branches 8
+q 6 polarization sectors 8 nonconstant branches 11
+q 7 polarization sectors 9 nonconstant branches 15
+q 8 polarization sectors 10 nonconstant branches 19
+q 9 polarization sectors 11 nonconstant branches 24
+q 10 polarization sectors 12 nonconstant branches 29
+q 11 polarization sectors 13 nonconstant branches 35
+q 12 polarization sectors 14 nonconstant branches 41
+q 13 polarization sectors 15 nonconstant branches 48
+q 14 polarization sectors 16 nonconstant branches 55
+q 15 polarization sectors 17 nonconstant branches 63
+q 16 polarization sectors 18 nonconstant branches 71
+PASS complementary traces q=2 through 16, 428 nonconstant branches

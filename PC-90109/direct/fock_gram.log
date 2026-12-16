@@ -1,0 +1,27 @@
+PASS n 3 label cap 3 sectors 3 input words 10 output rows 15
+PASS n 4 label cap 4 sectors 5 input words 47 output rows 45
+PASS n 5 label cap 5 sectors 7 input words 246 output rows 111
+six-site 3V vector has norm squared 150, eigenvalue 600 t^2; conjugate killed
+PASS n 6 label cap 6 sectors 11 input words 1602 output rows 290
+PASS n 7 label cap 3 sectors 8 input words 561 output rows 174
+PASS n 8 label cap 3 sectors 10 input words 1647 output rows 282
+PASS n 9 label cap 2 sectors 5 input words 256 output rows 105
+PASS n 10 label cap 2 sectors 6 input words 638 output rows 155
+PASS n 11 label cap 2 sectors 6 input words 1024 output rows 176
+PASS exact Fock spectra for 61 internal occupation sectors
+PASS q 5 low endpoint 2 beats every higher k
+PASS q 6 low endpoint 2 beats every higher k
+PASS q 7 low endpoint 3 beats every higher k
+PASS q 8 low endpoint 3 beats every higher k
+PASS q 9 low endpoint 4 beats every higher k
+PASS q 10 low endpoint 4 beats every higher k
+PASS q 11 low endpoint 5 beats every higher k
+PASS q 12 low endpoint 5 beats every higher k
+PASS q 13 low endpoint 6 beats every higher k
+PASS q 14 low endpoint 6 beats every higher k
+PASS q 15 low endpoint 7 beats every higher k
+PASS q 16 low endpoint 7 beats every higher k
+PASS q 17 low endpoint 8 beats every higher k
+PASS q 18 low endpoint 8 beats every higher k
+PASS q 19 low endpoint 9 beats every higher k
+PASS finite exceptions for the exclusion of two V photons

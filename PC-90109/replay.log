@@ -1,0 +1,188 @@
+Python 3.12.16 NumPy 2.5.5 python-flint 0.9.0
+-- schubr.py
+q=5 k=2 r=3  physical ratio = 5 t^2 / (1 + 6 t^5)
+PASS Schubr (11b) to one auxiliary photon, q=2..100, 87025 nonconstant branches
+-- spectrum.py
+n 5 k 2 r 2 a 14/3 ratio (display only) 1.043498389499902
+n 6 k 2 r 3 a 5 ratio (display only) 1.2457309396155174
+n 7 k 2 r 3 a 9/2 ratio (display only) 1.2447398000493652
+n 8 k 3 r 4 a 7 ratio (display only) 1.4503614659189557
+n 9 k 3 r 4 a 32/5 ratio (display only) 1.4488578200372615
+n 10 k 4 r 5 a 9 ratio (display only) 1.6272506099369242
+n 11 k 4 r 5 a 25/3 ratio (display only) 1.6292075974324576
+n 12 k 5 r 6 a 11 ratio (display only) 1.7849368057983286
+n 13 k 5 r 6 a 72/7 ratio (display only) 1.7911068935592434
+n 14 k 6 r 7 a 13 ratio (display only) 1.9284898232439494
+n 15 k 6 r 7 a 49/4 ratio (display only) 1.9387140432137633
+n 16 k 7 r 8 a 15 ratio (display only) 2.061125421508691
+n 17 k 7 r 8 a 128/9 ratio (display only) 2.0749989367696156
+n 18 k 8 r 9 a 17 ratio (display only) 2.18501418724938
+n 19 k 8 r 9 a 81/5 ratio (display only) 2.202097068599044
+n 20 k 9 r 10 a 19 ratio (display only) 2.301696370267729
+n 21 k 9 r 10 a 200/11 ratio (display only) 2.3215804520077405
+n 22 k 10 r 11 a 21 ratio (display only) 2.4123092773902575
+n 23 k 10 r 11 a 121/6 ratio (display only) 2.4346358431620594
+n 24 k 11 r 12 a 23 ratio (display only) 2.5177199860647272
+n 25 k 11 r 12 a 288/13 ratio (display only) 2.5421803235524427
+n 26 k 12 r 13 a 25 ratio (display only) 2.6186070590125112
+n 27 k 12 r 13 a 169/7 ratio (display only) 2.644937440991695
+n 28 k 13 r 14 a 27 ratio (display only) 2.7155131722215815
+n 29 k 13 r 14 a 392/15 ratio (display only) 2.7434885460683103
+n 30 k 14 r 15 a 29 ratio (display only) 2.8088803190348384
+n 31 k 14 r 15 a 225/8 ratio (display only) 2.8383082529974404
+n 41 k 11 r 12 a 480/29 ratio (display only) 3.3104667059221056
+n 51 k 13 r 14 a 700/37 ratio (display only) 3.837537330791058
+n 61 k 14 r 15 a 450/23 ratio (display only) 4.354791285326614
+n 81 k 17 r 18 a 160/7 ratio (display only) 5.355869266740298
+n 101 k 20 r 21 a 105/4 ratio (display only) 6.323288860552941
+PASS rational spectral comparisons
+-- compare.py
+PASS 87021 nonconstant spectral coefficients for q=4 through 100
+-- check_closed.py
+PASS 1066 (q,k) pairs and 11676 branches
+-- six/fock6.py
+input norm squared 150
+unnormalized output {(0, 3, 3, 0, 2): 25, (1, 2, 2, 1, 2): -75, (2, 1, 1, 2, 2): 75, (3, 0, 0, 3, 2): -25}
+normalized probability polynomials without common factor (1-eta)/5^5
+entangled {2: 600}
+identical {5: 720, 0: 120}
+PASS  optimum ratio fifth power 3 exceeds 4/3
+-- six/blocks6.py
+coefficient 0 nonzero eigenvalues [120, 120]
+coefficient 1 nonzero eigenvalues [180, 300]
+coefficient 2 nonzero eigenvalues [120, 400, 600]
+coefficient 3 nonzero eigenvalues [180, 700]
+coefficient 4 nonzero eigenvalues [720]
+coefficient 5 nonzero eigenvalues [720]
+PASS balanced spectrum including shared symmetric line
+-- direct/fock_gram.py
+PASS n 3 label cap 3 sectors 3 input words 10 output rows 15
+PASS n 4 label cap 4 sectors 5 input words 47 output rows 45
+PASS n 5 label cap 5 sectors 7 input words 246 output rows 111
+six-site 3V vector has norm squared 150, eigenvalue 600 t^2; conjugate killed
+PASS n 6 label cap 6 sectors 11 input words 1602 output rows 290
+PASS n 7 label cap 3 sectors 8 input words 561 output rows 174
+PASS n 8 label cap 3 sectors 10 input words 1647 output rows 282
+PASS n 9 label cap 2 sectors 5 input words 256 output rows 105
+PASS n 10 label cap 2 sectors 6 input words 638 output rows 155
+PASS n 11 label cap 2 sectors 6 input words 1024 output rows 176
+PASS exact Fock spectra for 61 internal occupation sectors
+PASS q 5 low endpoint 2 beats every higher k
+PASS q 6 low endpoint 2 beats every higher k
+PASS q 7 low endpoint 3 beats every higher k
+PASS q 8 low endpoint 3 beats every higher k
+PASS q 9 low endpoint 4 beats every higher k
+PASS q 10 low endpoint 4 beats every higher k
+PASS q 11 low endpoint 5 beats every higher k
+PASS q 12 low endpoint 5 beats every higher k
+PASS q 13 low endpoint 6 beats every higher k
+PASS q 14 low endpoint 6 beats every higher k
+PASS q 15 low endpoint 7 beats every higher k
+PASS q 16 low endpoint 7 beats every higher k
+PASS q 17 low endpoint 8 beats every higher k
+PASS q 18 low endpoint 8 beats every higher k
+PASS q 19 low endpoint 9 beats every higher k
+PASS finite exceptions for the exclusion of two V photons
+-- proof/trace_audit.py
+q 2 polarization sectors 4 nonconstant branches 1
+q 3 polarization sectors 5 nonconstant branches 3
+q 4 polarization sectors 6 nonconstant branches 5
+q 5 polarization sectors 7 nonconstant branches 8
+q 6 polarization sectors 8 nonconstant branches 11
+q 7 polarization sectors 9 nonconstant branches 15
+q 8 polarization sectors 10 nonconstant branches 19
+q 9 polarization sectors 11 nonconstant branches 24
+q 10 polarization sectors 12 nonconstant branches 29
+q 11 polarization sectors 13 nonconstant branches 35
+q 12 polarization sectors 14 nonconstant branches 41
+q 13 polarization sectors 15 nonconstant branches 48
+q 14 polarization sectors 16 nonconstant branches 55
+q 15 polarization sectors 17 nonconstant branches 63
+q 16 polarization sectors 18 nonconstant branches 71
+PASS complementary traces q=2 through 16, 428 nonconstant branches
+-- five/verify5.py
+anchor 0 multiplicity 1 dimension 24 real coefficient ranks 46 48
+anchor 0 multiplicity 2 dimension 24 real coefficient ranks 46 48
+anchor 0 multiplicity 3 dimension 12 real coefficient ranks 22 24
+anchor 0 multiplicity 4 dimension 4 real coefficient ranks 6 8
+anchor 1 multiplicity 1 dimension 24 real coefficient ranks 48 48
+anchor 1 multiplicity 2 dimension 24 real coefficient ranks 48 48
+anchor 1 multiplicity 3 dimension 12 real coefficient ranks 24 24
+anchor 1 multiplicity 4 dimension 4 real coefficient ranks 6 8
+proper principal submatrices of size 1 checked 5
+proper principal submatrices of size 2 checked 10
+proper principal submatrices of size 3 checked 10
+proper principal submatrices of size 4 checked 5
+PASS 38 blocks, 950 exact PSD tests
+-- five/allcuts5.py
+rank of permutation images modulo 101 120
+optical vector verified, eigenvalue 112*t^2, ratio 24/23 at t=2/3
+left tail (16, 20)
+right tail (18, 20)
+cut (0,) (2, 5) (1, 2) (18, 20)
+cut (0,) (1, 2) (2, 3) (18, 20)
+cut (0,) (2, 3) (4, 5) (18, 20)
+cut (1,) (2, 5) (1, 2) (18, 20)
+cut (1,) (1, 2) (2, 3) (18, 20)
+cut (1,) (2, 3) (4, 5) (18, 20)
+cut (0, 1) (2, 5) (1, 2) (18, 20)
+cut (0, 1) (1, 2) (2, 3) (18, 20)
+cut (0, 1) (2, 3) (4, 5) (18, 20)
+cut (1, 2) (2, 5) (1, 2) (18, 20)
+cut (1, 2) (1, 2) (2, 3) (18, 20)
+cut (1, 2) (2, 3) (4, 5) (18, 20)
+cut (1, 3) (2, 5) (1, 2) (18, 20)
+cut (1, 3) (1, 2) (2, 3) (18, 20)
+cut (1, 3) (2, 3) (4, 5) (18, 20)
+PASS 255 exact PSD tests
+-- five/regular.py
+interval 0 cut None verified
+interval 1 cut (0,) verified
+interval 1 cut (0, 1) verified
+interval 1 cut (1,) verified
+interval 1 cut (1, 2) verified
+interval 1 cut (1, 3) verified
+interval 2 cut (0,) verified
+interval 2 cut (0, 1) verified
+interval 2 cut (1,) verified
+interval 2 cut (1, 2) verified
+interval 2 cut (1, 3) verified
+interval 3 cut (0,) verified
+interval 3 cut (0, 1) verified
+interval 3 cut (1,) verified
+interval 3 cut (1, 2) verified
+interval 3 cut (1, 3) verified
+interval 4 cut None verified
+PASS 340 regular representation PSD checks
+-- six/verify6.py
+(0, 1) 1 1 4 21
+(0, 1, 2) 1 2 8 21
+(0, 1, 2) 2 2 8 21
+(1, 2) 0 2 8 21
+(0, 1, 3) 1 2 8 21
+(0, 1, 3) 2 2 8 21
+(1, 3) 0 2 8 21
+(0, 1, 2, 3) 1 6 24 21
+(0, 1, 2, 3) 2 6 24 21
+(0, 1, 2, 3) 3 3 12 21
+(1, 2, 3) 0 6 24 21
+(0, 1, 2, 4) 1 6 24 21
+(0, 1, 2, 4) 2 6 24 21
+(0, 1, 2, 4) 3 3 12 21
+(1, 2, 4) 0 6 24 21
+(0, 1, 2, 3, 4) 1 24 96 21
+(0, 1, 2, 3, 4) 2 24 96 21
+(0, 1, 2, 3, 4) 3 12 48 21
+(0, 1, 2, 3, 4) 4 4 16 21
+(1, 2, 3, 4) 0 24 96 21
+(0, 1, 2, 3, 4, 5) 1 120 120 46
+(0, 1, 2, 3, 4, 5) 2 120 120 46
+(0, 1, 2, 3, 4, 5) 3 60 60 46
+(0, 1, 2, 3, 4, 5) 4 20 80 46
+(0, 1, 2, 3, 4, 5) 5 5 20 46
+(1, 2, 3, 4, 5) 0 120 120 21
+PASS: 671 distinct coefficient tests across 26 blocks, including zero coefficients.
+-- robust.py
+PASS n 5 radius 1/8000 error <= 12264304169917671/16384000000000000000 gap 1/1296 gain 7/2592
+PASS n 6 radius 1/500000 error <= 76321969646904279571733200719/7812500000000000000000000000000000 gap 1/100000 gain 3/2500
+PASS offline mathematical checks
