@@ -1,0 +1,9 @@
+PASS: compression, Perron shift, derivatives, remainder, tail and strict gain through 3/2.
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Radius.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radius.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: theta < 27.045, affine-factor certificate cost > 27.1
+PASS: compression >= 0.32, tail >= 0.163 * distance, strict exclusion through 3/4.
+PASS: both Gram bounds >= 108/1024 on 34 representatives.
+PASS 68 integer Gram tests; minimum margin 1251513287
+PASS: strict inequality at radius 3/4, rational comparisons verified.
