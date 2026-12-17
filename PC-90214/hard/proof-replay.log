@@ -1,0 +1,15 @@
+r 9 m 4 dim 2 steps 1 PASS 0.003
+r 10 m 5 dim 3 steps 1 PASS 0.0
+r 11 m 6 dim 3 steps 1 PASS 0.0
+r 12 m 7 dim 4 steps 1 PASS 0.0
+r 13 m 8 dim 5 steps 2 PASS 0.005
+r 14 m 9 dim 5 steps 1 PASS 0.003
+r 15 m 10 dim 7 steps 2 PASS 0.011
+r 16 m 11 dim 8 steps 2 PASS 0.057
+r 17 m 12 dim 9 steps 1 PASS 0.038
+r 18 m 13 dim 12 steps 2 PASS 0.405
+r 19 m 14 dim 13 steps 1 PASS 0.564
+r 20 m 15 dim 16 steps 1 PASS 2.025
+r 21 m 16 dim 20 steps 2 PASS 17.465
+r 22 m 17 dim 22 steps 1 PASS 9.561
+r 23 m 18 dim 28 steps 2 PASS 417.849

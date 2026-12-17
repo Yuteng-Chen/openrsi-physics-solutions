@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,graphicx,hyperref}
+\definecolor{ink}{HTML}{142C44}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Finite-range additive charges for hard squares at positive and complex activities},
+pdfauthor={Yuteng Chen},pdfsubject={Physics Commons PC-90214, partial result}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PC-90214\quad / \quad Hard squares}
+\fancyhead[R]{\small\sffamily\color{ink}Finite-range additive charges}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Yuteng Chen\quad $\cdot$\quad Physics Commons\quad $\cdot$\quad Solver technical note}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\newcommand{\sub}[1]{\subsection{\color{teal}#1}}
+\newsavebox{\eqbox}
+\newcommand{\fit}[1]{\sbox{\eqbox}{$\displaystyle #1$}\ifdim\wd\eqbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\eqbox}}\else\usebox{\eqbox}\fi}
+\raggedbottom\setlength\emergencystretch{3em}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} STATISTICAL MECHANICS\quad / \quad PC-90214\hfill 17 DECEMBER 2026\par}
+\vspace{4mm}
+{\color{ink}\raggedright\noindent\LARGE\bfseries Finite-range additive charges for hard squares at positive and complex activities\par}
+\vspace{3mm}
+{\noindent\large Yuteng Chen\par}
+{\noindent\sffamily\small Nanyang Technological University\par}
+\vspace{3mm}\hrule
+\sect{Result and scope}
+A hard-square row is an independent set of a cycle with $N$ sites. Write
+\[
+T_N[x,y]=[x\cap y=\varnothing]z^{|y|},\qquad
+Q_N=P_N\left(\sum_{i=0}^{N-1}\tau^i(q)\right)P_N\big|_{\operatorname{im}P_N}.
+\]
+Here $P_N$ projects to independent rows, $\tau$ shifts the density by one site, and $q$ is a fixed complex operator on $R$ consecutive sites before projection. Scalars are understood on the projected space. Neither symmetry under reflection nor Hermiticity is required. We address the conjecture of Zhang and Cui [1] for $z\in\mathbb C\setminus\{0,-1\}$.
+
+\begin{theorem}
+Suppose that $[Q_N,T_N]=0$ for every sufficiently large $N$. If $Q_N$ is not eventually scalar, then $R\ge43$, both $z$ and $z^{-1}$ are algebraic integers, and no conjugate of $z$ over $\mathbb Q$ is positive real, including $z$ itself.
+\end{theorem}
+Thus the conjecture holds at every finite range for every positive real activity, every transcendental activity and every allowed rational activity. Indeed the only rational units are $\pm1$. The unresolved case consists of nonrational algebraic units without positive real conjugates at ranges at least 43. These conditions are necessary only.
+
+\sub{Strategy}
+We start from the canonical word calculus and the range-eight certificate of Zhang and Cui [2,3]. Write $r\le R$ for the actual maximal nonempty word length. A boundary cancellation and two fixed lowering sites force a path equation at $m=r-5$. Terminal slices settle the short paths. For the remaining paths, removing sites converts two-dimensional matrix identities to integer polynomial constraints. Positivity rules out every positive root. A second constant term and a unique maximum in a constrained array force the unit condition. A separate exact gcd calculation gives the finite cutoff.
+
+\sub{How to read the certificate}
+Sections 2--5 derive the path and slice tests. Sections 6--7 prove the uniform arithmetic restrictions, using only the small cases through $r=10$. Section 8 gives the larger finite calculation. The accompanying scripts compute with integers and rational numbers. Local checks cover the calculations, while the reductions require mathematical review.
+\clearpage
+\sect{Canonical words and boundary cancellation}
+We recall the conventions of [2]. The letters are the identity $I$ and
+$U=|1\rangle\langle0|$, $D=|0\rangle\langle1|$, $X=|1\rangle\langle1|$.
+The positions of $U,X$ must be independent, as must the positions of $D,X$. Invalid words vanish. For each fixed pair of directed differences of the two indices, the possible common occupied sets form a down-set. The monomial entries are its invertible inclusion matrix. On a sufficiently large cycle the long exterior gap uniquely identifies each nonempty word after trimming identities, so distinct translation sums are independent. The empty word gives a scalar.
+
+Let $Z[x,y]=[y\subseteq x]$, $J[x,x]=(-1)^{|x|}$ and $R[x,x]=z^{|x|}$, now using $R$ for a diagonal matrix. Inclusion-exclusion gives $T=ZJZ^tR$ and $Z^{-1}=JZJ$. With $B(Q)=Z^{-1}QZ$ and $Q'=(RQR^{-1})^t$, commutation is equivalent to $B(Q)=JB(Q')^tJ$. To apply $B$, pad both ends by an identity, then use the simultaneous replacements of [2] with original neighbors:
+\[
+U\mapsto U,\quad X\mapsto X+U,\quad D\mapsto D+I-U-2X,\quad
+ I\mapsto \begin{cases}I-U-X&\text{next to }D\text{ or }X,\\I&\text{otherwise.}\end{cases}
+\]
+Discard invalid terms, trim and combine. In [2] projecting onto the two-sided growth of a word with two $D$ endpoints gives a triangular system with unit diagonal in degree $\#U-\#D$. The transposed side cannot supply the new exterior $U$ letters. Thus $DD$ endpoints vanish at maximal length, and transposition also excludes $UU$. We use [3] for $r\le8$ and henceforth take $r\ge9$. Write $H=B(Q)$.
+
+
+\sub{An upper bound on the transformed width}
+The proposal's argument excludes DD and UU endpoint pairs at length r for both Q and Q'. A terminal X cannot extend outwards under B because X becomes X or U and both forbid any neighboring U or X. A terminal U cannot extend either. Consequently H has length at most r+1. At length r+1 every output has both endpoints in \{U,X\}. Indeed both expansions of a length r$-$1 input have this property, while for a length r input with just one expansion the opposite endpoint is U or X. Transposing the corresponding statement for Q' shows that the only possible endpoints are XX.
+
+Write a hypothetical such term as XwX. Both boundary letters of w are I. Form the coefficient combination
+
+H[XwX] $-$ H[UwX] $-$ H[XwU] + H[UwU].
+
+Every contributing branch expands at least one side. On that side the added letter has equal coefficients for U and X, and w has a neighboring I so neither is forbidden. The combination vanishes term by term. The previous endpoint restriction now gives H[XwX]=0.
+
+\sub{Recursion on mixed leading endpoints}
+For $|$p$|$=r$-$3 put f(p)=Q[D p I U], g(p)=Q[D p D U]. Then
+
+
+\[\fit{f(p)=\begin{cases}-g(p)&p\text{ ends in }I\text{ or }U,\\0&p\text{ ends in }D,\\g(p\text{ with final }X\to I)&p\text{ ends in }X.\end{cases}}\]
+
+
+Restrict to valid D p I U. We have already excluded length-r words with DD endpoints. Consider the zero difference H[UD v I U]$-$H[UD v I X] for $|$v$|$=r$-$3. All right expansions cancel because the penultimate letter is I. Inputs ending X cancel too since X$\to$X+U. Thus one needs an original D at the first position, left expansion and preservation of that D, contributing factor $-$1. The only remaining input possibilities at the right are I U and D U, with the penultimate letter going to I. All other positions are subject to the usual replacement rule.
+
+Let A be the linear map on interiors p formed by the same replacements, keeping the left external D fixed and the right external I fixed, with invalid outputs removed. It has unit triangular form in order of interior degree \#U$-$\#D. All changes increase degree except a spectator I$\to$$-$X, which at unchanged degree would be adjacent to a surviving D or X and is impossible. For the fixed D at the left boundary, the same obstruction applies.
+
+For an input D p D U the external D at the right changes the interior computation from A(p) to A(p)$-$A(p with last I$\to$X) when p ends I, and leaves A(p) alone when p ends U. To see this, if the preceding letter is D or X the final I was already subject to the replacement and the subtracted input is invalid. If the preceding letter is U the new U,X options are forbidden and the subtracted input is invalid. In the remaining case the preceding letter is I. Subtracting A with a final X supplies exactly the extra options $-$U$-$X. Newly induced changes of the preceding I cannot survive next to either of these two letters. No other changes occur. Since g vanishes for p ending X or D, the coefficient difference is the negative of A applied to the vector in the asserted recursion, moved to one side. Invertibility proves it.
+
+Reflection and the prime involution give the other directions. In particular, every highest-length coefficient with one D endpoint and one U endpoint is determined by the subset with both adjacent inward letters alternating with the endpoints. These constraints do not yet settle the full problem or isolate $-$1.
+
+
+\sect{Reduction to a single path vector}
+This is a necessary condition. We use the original word calculus of Zhang and Cui on sufficiently large cycles. All transposes are ordinary. The symbols $Z,J,R$ without indices refer to cycles. With a subscript they refer to the indicated path. Write $B(Q)=Z^{-1}QZ$. Scalars can be dropped.
+
+\sub{Two symmetries and leading words}
+Let $r\ge9$ be the largest length of a nonzero canonical coefficient. The involution $Q'=(RQR^{-1})^t$ preserves commutation, since $T'=T$. At least one of $(Q\pm Q')/2$ has a nonzero length-$r$ term. Work with that part, so $Q'=\epsilon Q$, $\epsilon=\pm1$. Then
+\[\fit{H=B(Q)=\epsilon J H^t J.}\]
+By the boundary argument, $H$ has width at most $r$. We only need that upper bound. Both $Q$ and $\widetilde H=JHJ$ have width at most $r$, and their $B$ images have width at most $r$, since $B(\widetilde H)=JQJ$. In each input the length-$r$ DD endpoints vanish by the triangular two-sided expansion argument. The weighted transpose symmetry removes UU as well. For $\widetilde H$ this symmetry has parameter $-1$, as $J\widetilde H^t J=\epsilon\widetilde H$. The mixed recursion in the boundary note only needs the width bounds and the absence of DD, so it applies to both inputs.
+
+The length-$r$ coefficients with opposite flips at the ends are determined by the two families $UD\,w\,UD$ and $DU\,w\,DU$. Indeed the inward neighbor of U is I or D. The recursion replaces I by D, possibly also changing the preceding X to I. Transposition and reflection give the corresponding recursion at the end D. The two operations on opposite ends use disjoint sites here.
+
+\sub{Interior matrices}
+Set $m=r-5$. Write $W_j$ for independent binary strings on a path of length $j$. Use the actual tensor matrix of the interior word in the indicated row and column coordinates, summing with the canonical coefficients. Each such conversion is invertible. For fixed directed row and column differences, the allowed common occupied sets form a down-set and the conversion is its containment matrix. Exterior letters fix the forbidden boundary bits on each index.
+
+\begin{itemize}
+\item For $Q[UD\,w\,UD]$, $|w|=m+1$, use row $a0$, column $0b$, with $a,b\in W_m$. Call the resulting matrix $C$. For $Q[DU\,w\,DU]$ use row $0a$, column $b0$, giving $C'=\epsilon R_m^{-1}C^t R_m$. The exterior contributes zero net degree.
+\item For $H[DU\,w\,DU]$ use the second convention, giving $D_*$, and for $H[UD\,w\,UD]$ the first, giving $D_*'=\epsilon J_m D_*^t J_m$.
+\item For $N=Q[UD\,p\,D]$, $M=Q[D\,p\,DU]$, $K=Q[D\,p\,D]$, $|p|=m+2$, use row $x\in W_{m+2}$, column $0b0$, $b\in W_m$. Here $K$ belongs to length $r-1$.
+\end{itemize}
+Define insertions
+\[\fit{J_R(t)e_a=-t e_{a00}+e_{a01},\qquad J_L(t)e_a=-t e_{00a}+e_{10a}.}\]
+The mixed recursions give
+\[\fit{N=J_R(z) C,\qquad M=J_L(z) C'.}\]
+For clarity, in $N$ the term $p=wU$ has coefficient $c_w=Q[UD\,w\,UD]$. Transposing the right recursion with the activity weight gives the other terms by adding $-z c_w$ at $p=wI$ and, if $w$ ends in I, $+z c_w$ at $p=(w\text{ with last I changed to X})I$. Discard invalid words. The factor $z$ comes from replacing one U with I or X. With $wU$ the last row bit of $w$ is fixed to zero. With $wI$ the final site of $p$ has column zero and therefore row zero. A spectator may now occupy the last site of $w$ in both indices. The X correction removes exactly those entries, including the case where no such spectator is allowed. This proves the first matrix identity. Reflection proves the second. Applying these identities to $\widetilde H$ with parameter $-1$ and removing the parity signs gives
+\[\fit{H[D\,p\,DU]=J_L(1)D_*,\qquad H[UD\,p\,D]=J_R(1)D_*'.}\]
+Indeed $-J_{m+2}J_R(-1)J_m=J_R(1)$ and likewise on the left. The extra minus is the parity of the three exterior flips.
+
+\sub{Comparing two fixed D sites}
+When two designated D sites survive the transformation, the action on the interior is
+\[\fit{B_0(A)=Z_{m+2}^{-1} A Z_m.}\]
+In the local basis only the letter D has a nonzero entry at row zero and column one. Fixing those bits therefore extracts exactly the surviving D letters. The designated D positions have original and final row zero and column one. Intermediate rows on the left are subsets of the final row, hence zero there. Intermediate columns on the right contain the final column and have both neighboring bits forced to zero. Subset summation on the interior is thus unrestricted for the row and restricted to the central $m$ sites for the column. Equivalently use the replacement table with both D letters retained. The down-set conversion above includes all spectators.
+
+A D in the output can come only from a D. With the two designated sites separated by $p$, the length bound allows at most one additional input site outside them. Such a site, if present, must be U since D and X are forbidden next to D. The added U from an exterior identity has coefficient $-1$. This exhausts the possibilities, yielding
+\[\fit{0=H[UD\,p\,DU]=B_0(K-M-N),\qquad
+H[D\,p\,DU]=B_0(M-K),\qquad H[UD\,p\,D]=B_0(N-K).}\]
+The first equality uses length $r+1$. Substitution gives
+\[\fit{J_L(1)D_*=-Z_{m+2}^{-1}J_R(z)C Z_m,\qquad
+J_R(1)D_*'=-Z_{m+2}^{-1}J_L(z)C' Z_m.}\]
+
+
+\sub{Necessity of a vector pencil}
+Taking row spaces in the second equation and transposing gives
+$\operatorname{im}D_*=J_m Z_m^t R_m\operatorname{im}C$, since the left factors are injective. Write $V=\operatorname{im}C$. The first equation implies
+\[\fit{J_R(z)V=Z_{m+2}J_L(1)J_m Z_m^t R_m V.}\]
+If $V\ne0$, these two injections of $V$ onto the same image differ by an invertible endomorphism of $V$. Over $\mathbb C$ it has an eigenvector $a\ne0$ with eigenvalue $\lambda\ne0$. Consequently
+\[\fit{J_R(z)a=\lambda Z_{m+2}J_L(1)J_m Z_m^t R_m a=-\lambda S_m a,}\]
+in the notation of the terminal test. This uses only necessity and makes no claim that every pencil solution lifts to a charge.
+
+If the pencil has no such vector, $C=0$, and the first equation forces $D_*=0$. The transposed families vanish too. By recursion every opposite-flip leading pair vanishes for both $Q$ and $H$. The one-sided lemma and mixed difference now eliminate the remaining leading terms, contradicting the choice of $r$.
+
+
+\sect{Eliminating the remaining endpoints}
+Use the word notation of the proposal. Write B(K)=Z$^{-1}$KZ. The two letters named in an endpoint type below need not be adjacent. Take r$\ge$9 and N sufficiently large for all translated words to have unique canonical representatives.
+
+\sub{A one-sided lemma}
+Let K and B(K) have width at most r. Suppose K has no length-r coefficients with endpoints D,D or D,U. Then K has no length-r coefficients with endpoints D,X.
+
+For an interior p of length r$-$3, put h(p)=K[D p I X]. These are precisely the potential D,X terms, since a neighbor of X must be I. Fix any v of the same length with D v valid. In the zero length-(r+1) coefficient B(K)[UD v IX], distinguish terms according to whether the right side expanded. An expansion means the last letter of the output comes from the identity just beyond the input's right edge.
+
+1. If v ends in I or U, the right-expanded part of this coefficient equals the right-expanded part of B(K)[UD v DU]. Indeed, the last original letter must be D. The replacements at this site and at the added site giving IX and DU respectively both have product coefficient $-$1. Both choices are valid for this v. Moreover the DU suffix has no contributions without right expansion. Without right expansion a length-r input must expand on the left from D, with no loss on the right. It therefore ends in X by hypothesis, with penultimate I, and this I cannot become D. Thus the right-expanded part is zero.
+
+2. If v ends in D, the right-expanded part cannot occur. The neighbor before the expanding D was originally I or U, neither of which can become D.
+
+3. If v ends in X, replace this last X by I to obtain v'. An X in this position must have arisen from I by the replacement I$\to$I$-$U$-$X because of the adjacent expanding D. Conversely in every right-expanded contribution to UD v' IX that I in v' also comes from I, since its original site could only be I or U. Both neighboring output letters are I. The two right-expanded contributions therefore have opposite coefficients. The latter vanishes by case 1.
+
+Consequently only non-right-expanded terms remain. They necessarily arise from length-r input D p I X, with the leading D retained and an added $-$U at the left, and with the final I X retained. The resulting vector of coefficients is $-$A h, where A is the proposal's local replacement on p with original boundary letters D and I and with the left D retained. Its rows and columns run over all strings p of length r$-$3 for which D p is valid. It is triangular with diagonal 1 in order of \#U$-$\#D. Indeed no replacement decreases degree, and the only possible nontrivial degree-preserving replacement I$\to$$-$X requires an adjacent D or X that must itself remain in place at unchanged degree, making the output invalid. Thus h=0.
+
+By reflection the same lemma excludes X,D if D,D and U,D are absent. Neither use requires a commutation hypothesis.
+
+\sub{Application and the final XX term}
+Write Q'=(RQR$^{-1}$)$^{t}$ and H=B(Q), so H=J B(Q')$^{t}$ J. The transformations J and R are diagonal signs and nonzero activity scalings. Assume Q,H have width at most r, and both lack the four length-r endpoint pairs DD, UU, DU, UD. This assumption on Q passes to Q'. The lemma and its reflection applied to Q and Q' remove DX, XD, UX and XU from Q. For H the same conclusion follows by applying the lemma to J H J and H$^{t}$, since
+
+B(J H J) = J Q J,           B(H$^{t}$) = J Q' J.
+
+Here we used B$^{-1}$(K)=J B(J K J) J. Thus at length r only XX is possible on each side.
+
+Fix any w such that X w X is valid at length r. Its two outermost letters are I. In B(Q) form the combination
+
+H[X w X] $-$ H[U w X] $-$ H[X w U] + H[U w U].
+
+All contributions from shorter words vanish in this combination, as at least one side expanded and at that side the two choices $-$U and $-$X have the same coefficient. Both choices are valid beside the I in w. The only length-r inputs have endpoints XX, so neither side can expand. On these endpoints both choices U and X again have identical coefficients because X$\to$X+U. Hence the combination is zero. The last three terms vanish by the endpoint exclusions for H, giving H[X w X]=0. Exchanging the roles via B(J H J)=J Q J shows Q[X w X]=0 as well. This contradicts a nonzero leading layer and completes the conditional reduction.
+
+
+\sect{Prefix and terminal tests}
+Let $W_n$ be the independent binary words on a path of length $n$, including the empty word for $n=0$. Extend coefficient vectors by zero on invalid words. If $Z_n[x,y]=[y\subseteq x]$, $J_n[x,x]=(-1)^{|x|}$ and $R_n[x,x]=z^{|x|}$, then
+\[\fit{T_n=Z_nJ_n Z_n^{\mathsf T}R_n,\qquad
+T_n[x,y]=[x\cap y=\varnothing]z^{|y|}.}\]
+The second identity is inclusion-exclusion on $x\cap y$. In particular $T_n$ is invertible when $z\ne0$.
+
+Define $S_n a(x)=[x_1=0](T_n a)(x_{3:n+2})$ on $W_{n+2}$. Write $U_n a$ for the vector with slices $a$ on suffix $01$, $-za$ on $00$, and zero on $10$. For the left insertion $J_L(1)$ with initial pair $00$ weighted by $-1$ and $10$ weighted by $1$,
+\[\fit{Z_{m+2}J_L(1)J_m Z_m^{\mathsf T}R_m a=-S_m a .}\]
+Indeed each tail subset contributes a factor $-1+[x_1=1]$ after summing the first two inserted coordinates. Hence the equation $Z_{m+2}^{-1}U_m a=\lambda J_L(1)J_m Z_m^{\mathsf T}R_m a$ reduces to
+\begin{equation}U_m a=-\lambda S_m a,\qquad \lambda\ne0. \tag{1}\end{equation}
+
+
+\sub{Necessary prefix spaces}
+Let $V_0=\mathbb C$, $V_1=\operatorname{span}\{e_0\}$. For $k\ge2$ put
+\[\fit{V_k=P_0 S_{k-2}V_{k-2}+P_1 S_{k-2}V_{k-2},}\]
+where $P_i$ retains words ending in bit $i$. For any solution of (1) and any fixed suffix $s\in W_{m-k}$ (invalid suffixes give the zero vector), the vector $p\mapsto a(ps)$ belongs to $V_k$.
+
+To prove this, take $k=0$ directly and use (1) on $ps01$ for $k=1$, where the right side vanishes if $p=1$. For $k\ge2$, fix $q=s01$ and write the input to $T_m$ as $uv$ with $|u|_{\rm len}=k-2$ and $|v|_{\rm len}=m-k+2$. By induction the vector
+\[\fit{h(u)=\sum_{v\in W_{m-k+2}}[v\cap q=\varnothing]z^{|v|}a(uv)}\]
+belongs to $V_{k-2}$. The zero extension accounts for any invalid input seam. The output seam is allowed except when $p$ ends in $1$ and $q$ starts in $1$. Thus (1) gives $a(ps)=-\lambda(S_{k-2}h)(p)$ with an additional projection $P_0$ precisely when $q$ starts in $1$. This proves the claim, including $a\in V_m$.
+
+\sub{Necessary terminal tests}
+For $t=T_m a$, define
+\[\fit{(H_m a)(w)=t(w0)+z t(w1),\quad w\in W_{m-1},\qquad
+(K_m a)(p)=[p_1=0]t(p_{3:m}01),\quad p\in W_m.}\]
+Equation (1) on $00w0$ and $00w1$ gives $H_m a=0$. If $w$ ends in $1$, the second word is invalid and the first has suffix $10$, so both summands vanish. The slice $p01$ gives $K_m a=-a/\lambda$. In particular $a$ belongs to the kernel of the stacked operator
+\[\fit{\mathcal H_{m,d}=(H_m,H_m K_m,\ldots,H_m K_m^{d-1})^{\mathsf T}}\]
+where the notation means vertical stacking of the displayed maps. Injectivity of this stack on $V_m$ suffices to exclude every nonzero solution for every nonzero $\lambda$.
+
+
+\sub{An alternative test from terminal slices}
+
+Let $a$ be a putative solution of $U_m a=-\lambda S_m a$ with $\lambda\ne 0$ and $z\notin\{0,-1\}$. Words indicating incompatible neighbors stand for zero entries. Define $A(u)=a(u00),B(u)=a(u10),C(u)=a(u01)$ for paths $u$ of length $m-2$. Use the pair of vectors
+\[\fit{F_1=(1+z)(A+zB)+zC,\qquad
+F_2(v)=A(v0)+zA(v1)+(1+z)B(v0).}\]
+Write $F(a)$ for their concatenation. The relation $t(w0)+zt(w1)=0$ for $t=T_m a$ and $w=u0$ gives $T_{m-2} F_1=0$. For $w=v1$ the same relation gives $T_{m-3}$ applied to
+\[\fit{(A+zC)(v0)+z(A+zC)(v1)}\]
+equal to zero. These transfer matrices are invertible for nonzero $z$. Substituting $F_1=0$ in the latter expression gives $-z F_2(v)$ because $B(v1)=0$. Thus $F(a)=0$.
+
+The slice of the pencil on $p01$ gives $a=-\lambda S_{m-2}(A+zB)$. Indeed forcing the last input bit to zero leaves the penultimate bit with both choices when legal. Substituting $F_1=0$ gives $a=\lambda z S_{m-2}C/(1+z)$. Hence the stacked polynomial map
+\[\fit{L(a)=(F(a), F(S_{m-2}C))}\]
+must vanish on a solution. It suffices to prove injectivity on the prefix space. This test avoids computing $H$ and $K$ from the main verifier.
+
+\sub{Implementation and all-activity rank proof}
+The list of paths appends either 0 to a shorter path or 01 to a path shortened by two. To apply $T_n$, the output ending in 0 uses $T_{n-1}$ on the two input slices combined with weights $1,z$. The output ending in 01 forces the final input bit to zero and uses $T_{n-2}$ on the remaining two slices combined with weights $1,z$. The base cases have zero or one site. This implements disjointness directly.
+
+Let $G$ be a matrix whose columns span a space containing the necessary prefix space after every specialization. Starting with the same generators in dimensions zero and one, use the two right-end projections of $S$ and perform integer polynomial column operations. Divide out the content polynomial of each column, allowing the span to grow at its roots. Select the earliest nonzero entry of the constant coefficient vector of the resulting column. When two columns share this pivot, retain one of smaller maximum degree and cancel the other's constant pivot by an invertible constant linear combination. The maximum degree of the moving column does not increase. Each cancellation either lowers it, moves the first nonzero constant entry forward, or gives the zero vector. This establishes termination and preserves the required inclusion.
+
+Let $D=LG$. To prove injectivity on the specialized span of $G$, it suffices that $\operatorname{rank}D=\operatorname{rank}G$, since $\ker G\subseteq\ker D$. A modular heuristic selects square submatrices of $D$ with all columns. For any such submatrix, the sum $d$ of column degree maxima bounds its determinant degree. The code evaluates the determinant over the integers at $0,\ldots,d$ and reconstructs the polynomial using finite differences in the falling factorial basis. These determinants are exact. The modular selections contribute no rank assumptions.
+
+Where at least one determinant is nonzero, both matrices have full column rank. Remove factors $z$ and $z+1$ from the polynomial gcd of the selected determinants. For each remaining irreducible factor $f$, compare ranks over $K=\mathbb Q[z]/(f)$. The verifier expands each column and all its multiples by the power basis of $K$ into rational coordinates. The rational rank divided by $\deg f$ equals the rank over $K$. Equality of the two ranks therefore proves injectivity at all complex roots of $f$, even when the generators themselves lose rank. Every length must pass independently. This argument has no uniform cutoff.
+
+
+\sect{Uniform polynomial obstructions}
+\sub{From the vector equation to a pair of functions}
+On the independent words $W_m$ of a path let $t=T_m a$, with $T_m[x,y]=[x\cap y=\varnothing]z^{|y|}$. Invalid words have value zero. Here $m=r-5\ge4$ for the actual maximal canonical length $r$. The necessary vector equation for nonzero $a$ is
+\[\fit{[x_1=0]t(x_{3:m+2})=\mu (U_m a)(x),\qquad \mu=-1/\lambda\ne0,}\]
+with $U_m a$ having suffix slices $00,01,10$ equal to $-za,a,0$. Indices are one-based and inclusive. The equation on $p01$ gives $\mu a(p)=[p_1=0]t(p_{3:m}01)$. In particular $a$ vanishes on initial bit one.
+
+For the block argument below take $m\ge6$. For $m=4,5$ use the finite tests at just these two sizes. Write $n=m-2$, $l=n-2$, $f(x)=a(0x0)$ on $W_n$, and $h(v)=a(0v01)$ on $W_{n-1}$. These account for all possible nonzero entries. Set
+\[\fit{b(v)=f(v0)+zf(v1),\quad d(w)=b(w0),\quad e(w)=b(w1),\quad g=d+ze}\]
+for $w\in W_l$. The two terminal relations derived in the independent check give
+\[\fit{h=-(1+z)b/z,\qquad f(w00)+zf(w10)+(1+z)f(w01)=0.}\]
+Indeed the first relation is its $F_1$ at prefix $0v$ and the second is $F_2$ at $0w$. Hence $f(w10)=e(w)$, $f(w01)=-g(w)$ and $f(w00)=d(w)+zg(w)$. Thus the two-column matrix $G=[g\ e]$ is nonzero.
+
+For $k\ge1$ put
+\[\fit{L_k[x,y]=z^{|y|}\prod_{i=1}^{k-2}(1-x_{i+2}y_i),\qquad M_k=P_k L_k Q_k.}\]
+Here $P_k$ and $Q_k$ retain last bit zero and penultimate bit zero, respectively, $Q_1=I$, and empty products equal one. The equation on suffix $01$ gives
+\[\fit{L_n f=\mu f,\qquad L_l d=\beta d,\qquad M_l d=\beta e,\quad \beta=-\mu(1+z)/z.}\]
+For the first equality evaluate $t(x_{2:n}001)$. Its final bit forces the last input bit zero. For the others evaluate $\mu h(v)=t(v_{2:n-1}0101)$. The input has form $0u0$ with $u_{n-1}=0$. After summing the last bit of $u$, the remaining weight is $d$ times the ordinary path weight. For $v=w0$ this gives $L_l d$. For $v=w1$ the extra disjointness condition forces the penultimate bit of the length-$l$ input to vanish, and $w$ must end in zero, giving $M_l d$. Now substitute the formula for $h$.
+
+Evaluating the first equality at $w00,w10,w01$ gives, respectively,
+\[\fit{L_l g=\mu[(1+z)g-ze],\quad M_l g=\mu e,\quad L_l P_l g=-\mu g.}\]
+Indeed the weighted sum over the last two input bits is $d+ze$, and the output bits $10$ or $01$ impose the indicated further zero. Since $P_l e=e$, substitution yields
+\[\fit{L_l G=G A,\qquad M_l G=G B,\qquad L_l P_l G=G C,}\]
+where the starting matrices include the factor $\mu$. With $q=(1+z)^2/z^2$ and $s=(1+2z)/z^2$ they are
+\[\fit{A=\mu\begin{pmatrix}1+z&q\\-z&z(1-q)\end{pmatrix},\quad
+B=\mu\begin{pmatrix}0&0\\1&s\end{pmatrix},\quad
+C=\mu\begin{pmatrix}-1&q\\0&z(1-q)\end{pmatrix}.}\]
+None of these steps assumes that the two columns are independent.
+
+\sub{Removing a site}
+At any width $k\ge2$ suppose these three intertwining equations hold, with subscript $k$ in place of $l$. Define $D=A-C$, $E=A-B$, $J=C-E$ (this local $J$ is unrelated to the parity matrix in the word argument). Slice $G$ by the last bit, zero-padding the slice ending in one, and set $G'=[G_0\ G_1]$ on $W_{k-1}$. Write
+\[\fit{R=[C\ \ D/z],\qquad S=[J\ \ D/z].}\]
+The three identities at width $k-1$ hold with
+\[\fit{A'=\begin{pmatrix}R\\0\end{pmatrix},\qquad B'=\begin{pmatrix}0\\R\end{pmatrix},\qquad C'=\begin{pmatrix}S\\0\end{pmatrix}.}\]
+In fact for any input $x$ with slices $x_0,x_1$, the output slices of $L_k x$ are $L_{k-1}(x_0+zx_1)$ and $M_{k-1}(x_0+zx_1)$. Those of $L_kP_k x$ replace the argument by $x_0$. Those of $M_k x$ are $L_{k-1}P_{k-1}(x_0+zx_1)$ and zero. The last equality uses $P_{k-1}x_1=x_1$. Subtracting gives the asserted blocks. The operation preserves nonzeroness of $G$.
+
+After $j=l-1=m-5$ steps the width is one. Use subscripts $0,\ldots,j$ on the triples to count steps, and $S_i$ for the block row used to pass from $i-1$ to $i$. At width one,
+\[\fit{L_1=\begin{pmatrix}1&z\\1&z\end{pmatrix},\quad
+M_1=\begin{pmatrix}1&z\\0&0\end{pmatrix},\quad
+L_1 P_1=\begin{pmatrix}1&0\\1&0\end{pmatrix}.}\]
+The first row $\phi$ of the last $G$ cannot vanish, since then $L_1 G=GA_j$ would force the second row zero as well. Write $F_i=D^i C$ for the letters of a word at any one level, with $F_0=C=J+E$. The subscript on a letter $F_i$ denotes its exponent, not its level. At the terminal level,
+\[\fit{\phi E=0,\qquad \phi J=\phi,\qquad \phi F_i=z^i\phi.}\]
+This follows from the first rows above and $\phi D=z G(1)$, $G(1)D=zG(1)$, $G(1)C=\phi$.
+
+\sub{A word evaluation with nonnegative integer coefficients}
+Take a word $w$ in $E,J,F_k$ ($k\ge1$), allowing $F_0$ as shorthand. At one transition let $[u\ v]$ be any row on the primed space, and set $V_i=uE^i$. Direct block multiplication gives
+\[\fit{V_i S=[u\ v]F'_i,\qquad
+V_i E=V_{i+1},\qquad V_i J=\operatorname{first}([u\ v]F'_i).}\]
+Here $\operatorname{first}$ returns the first block of a row. For $k\ge1$,
+\[\fit{V_i F_k=z^k\big(\operatorname{first}([u\ v]F'_i(J')^k)+
+\operatorname{first}([u\ v]F'_i(J')^{k-1})E\big).}\]
+Indeed $D'=\left(\begin{smallmatrix}E&0\\0&0\end{smallmatrix}\right)$, so the first identity is immediate. For an arbitrary row $[a\ b]$ the second block of $[a\ b]J'$ is $bD/z$, and the first block of $[a\ b]E'$ is $(a-b)C$. Apply these facts to $[a\ b]=[u\ v]F'_i$ to obtain the last display.
+
+Consequently $u w S$ can always be written as $[u\ v]$ times a sum of primed words. Start an index $i$ at zero. Process letters from left to right.
+
+\begin{itemize}
+\item $E$ increases $i$ by one.
+\item $J$ emits $F'_i$ and resets $i$ to zero.
+\item $F_k$ for $k\ge1$ multiplies by $z^k$ and emits $F'_i(J')^k$ with index reset to zero, plus the branch emitting $F'_i(J')^{k-1}$ with index reset to one.
+\item At the end append $F'_i$. Expand $F_0$ as $J+E$ when processing it.
+\end{itemize}
+At each level use the all-zero row of the corresponding $G$ as the row before any word. Its first block at the next level equals the preceding row. The transition is valid for arbitrary rows, so it can be applied to each emitted word. After all steps evaluate using the terminal row identities. This defines polynomials $p(w)\in\mathbb Z_{\ge0}[z]$ satisfying
+\[\fit{G_{\rm start}(0^l)\, w(A_0,B_0,C_0) S_1\cdots S_j=p(w)\phi.}\]
+In particular every matrix identity at level zero gives the corresponding scalar identity because $\phi\ne0$. The polynomials depend on the number of steps. They are defined without assuming that a charge exists.
+
+For any number of steps a word using only $J,E,F_0$ has constant term one if it has no $E$ and zero otherwise. For zero steps this follows from terminal evaluation. For a positive number, an $E$ creates a positive index which must eventually be emitted, producing a factor of $z$ at the next step or at terminal evaluation. Expanding all $F_0$ as $J+E$, the sole surviving constant branch chooses $J$ everywhere. In particular, writing $1$ for the empty word,
+\[\fit{p(1),p(J),p(J^2),\quad U=p(F_1)/z,\quad V=p(F_2)/z^2,\quad W=p(F_1^2)/z^2}\]
+are all polynomials with nonnegative integer coefficients and constant term one. For the last three this follows by removing the indicated powers at the first transition. Only the branch resetting to zero at each $F_k$ can contribute a constant, since every other branch leaves a positive index to be emitted. The same assertion holds at zero steps.
+
+\sub{Two obstructions}
+At level zero direct multiplication gives
+\[\fit{F_2=(z+2)\mu F_1,\qquad F_1^2=-\frac{2z^2+4z+1}{z}\mu^2 F_1 .}\]
+Thus $zV=(z+2)\mu U$ and $z^2W=-(2z^2+4z+1)\mu^2 U$. Eliminating $\mu$ by multiplication, using $z\ne0$, gives
+\[\fit{\boxed{(z+2)^2 U W+(2z^2+4z+1)V^2=0.}}\]
+The left side has nonnegative integer coefficients and constant term five. It cannot vanish at a positive real number. Its algebraic roots have no positive real conjugate.
+
+The characteristic identity for $J$ gives
+\[\fit{z^2 p(J^2)-(1-z)(z^2+3z+1)\mu p(J)-(z+2)(2z+1)\mu^2 p(1)=0.}\]
+Multiplying by $(z+2)U^2$, using $zV=(z+2)\mu U$, and cancelling only $z$ gives
+\[\fit{\boxed{z(z+2)U^2 p(J^2)-(1-z)(z^2+3z+1)UVp(J)-z(2z+1)V^2 p(1)=0.}}\]
+The constant term is $-1$. Reversing the coefficients and changing sign gives a monic integer polynomial for $1/z$. Neither elimination divides by $U$, $V$ or $z+2$. These identities prove the theorem. They do not prove the two polynomials have no shared complex roots outside the excluded activities.
+
+
+\sect{A monic obstruction}
+We strengthen the uniform theorem by showing that a remaining counterexample would also require $z$ itself to be an algebraic integer. Thus it must be an algebraic unit, since its reciprocal is an algebraic integer. Together with the positive-axis exclusion this rules out all rational activities in the question. We use $j=m-5\ge1$ for the number of block steps. Only the four letters $E,J,F_1,F_2$ are needed at the starting level.
+
+\sub{Interpreting the word expansion}
+For the word families below, the scalar $p(w)$ counts binary arrays with a factor $z$ for every occupied site. The following description includes fixed occupied sites in the count. A word has length $L$ on expanding $E,J$ to one position each, and $F_k$ to $k+1$ positions. Start with rows $t=-1,0$ of length $L$, partitioned into these same blocks.
+
+\[\begin{array}{c|cc}\text{Letter}& t=-1 & t=0\\\hline E&0&1\\J&0&0\\F_k&1^k0&0^k*\end{array}\]
+Each star is independently zero or one. Subsequent rows $1\le t\le j-1$ have length $L+t$. At column $i$ a one in row $t$ is allowed precisely when both $(i,t-1)$ and $(i-1,t-2)$ are zero, with missing entries read as zero. There is no horizontal exclusion along a row in this representation.
+
+To verify the interpretation, the word transition in the uniform proof records the current row as the next previous row. A run of $i$ ones followed by zero emits $F_i$, so its ones are charged at the next transition or final evaluation. Their positions in the next row are forced zero. An isolated zero emits $F_0=J+E$, leaving a free bit, except for the additional constraints below. At the right edge the appended zero terminates any pending run.
+
+More explicitly, a block $F_k$ begins with a zero of the current row. This closes the pending run. Its next $k-1$ zeros emit $J$ rather than free bits, due to the previous row's ones one position to their left. Its final star emits another forced $J$ if zero, and otherwise begins or continues the run of current ones with index one. This is exactly the two-branch rule with factor $z^k$. Thus the previous row forbids precisely the shifted positions specified above, in addition to the vertical exclusions. The terminal character counts the ones in the last previous row while setting its current row to all zero. Equivalently row $j$ is empty, with no further cost or restriction. This proves the interpretation, including when $j=1$.
+
+
+\begin{figure}[htbp]\centering\includegraphics[width=.93\linewidth]{array.pdf}
+\caption{The array for $p(F_1)$ at $j=6$. Filled sites are occupied. Edges mark pairs that cannot both be occupied. The two initial rows are shown at the bottom.}
+\end{figure}
+
+\sub{Leading coefficients}
+Choose the prefix $X$ to be empty for even $j$ and $E$ for odd $j$. Put
+\[\fit{a=p(XF_1),\quad b=p(XF_2),\quad c=p(XF_1 F_1).}\]
+In all three arrays the columns after the stated blocks have lengths $j-1,j-2,\ldots,1$, starting at rows $1,2,\ldots,j-1$. Denote the sum of the ceilings of half these lengths by $d$. This is an upper bound on their total occupation from the vertical exclusions alone. The prefix contributes at most zero for even $j$ and $(j+1)/2$ for odd $j$. Let $b_0$ be $d$ plus this prefix bound.
+
+For $j=2h$, a block $F_1$ contributes at most $1+h+h=j+1$. At equality its first column has the fixed one at $-1$ and must occupy rows $1,3,\ldots,2h-1$, the unique maximum on an odd path. The shifted exclusion then forces the second column to use rows $0,2,\ldots,2h-2$ for equality. This choice allows the next block to repeat the pattern.
+
+For $j=2h+1$, equality in the prefix column requires occupation at $0,2,\ldots,2h$. The first column of the next $F_1$ has a fixed one at $-1$, zero at zero, and all later even rows are forbidden by the preceding column. For equality it must occupy every positive odd row. The second column must occupy every nonnegative even row. Thus the block contributes at most $1+h+(h+1)=j+1$, with a unique simultaneous maximizer. The bound on the first column also follows just from the $2h$ positions after row zero. A second block has the same behavior.
+
+The trailing columns can attain their bounds uniquely in either case. After the last even-row pattern the first trailing column starts at row one and must take the odd rows. The next starts at row two and must take the even rows, and so on. Indeed the preceding column forbids every other site starting with the second available site. This makes each of $a,c$ monic, of degrees $b_0+j+1$ and $b_0+2(j+1)$ respectively.
+
+For $F_2$ its three columns contribute two fixed ones at $-1$. The first two columns have zeros at row zero and the last two have zeros at row one whenever that row exists. For even $j=2h$ the subsequent contributions in rows zero and later are at most $h,h-1,h$, using only the vertical constraints and these fixed zeros. For odd $j=2h+1$ they are at most $h,h,h+1$. Consequently
+\[\fit{\deg b\le b_0+3h+1\quad(j=2h),\qquad
+\deg b\le b_0+3h+3\quad(j=2h+1).}\]
+
+
+\sub{Conclusion}
+Prepending $X$ to both matrix identities for $F_2$ and $F_1^2$ gives $b=(z+2)\mu a$ and $zc=-(2z^2+4z+1)\mu^2 a$. Hence a counterexample requires
+\[\fit{(2z^2+4z+1)b^2+z(z+2)^2 ca=0.}\]
+The second summand is monic of degree $2b_0+3(j+1)+3$. The bound for the first summand is strictly smaller for both parities. Thus the displayed polynomial is monic with integer coefficients, proving the claim. There is no division by any evaluated word polynomial. This argument leaves possible nonrational algebraic units without a positive real conjugate unresolved.
+
+
+\sect{A finite certificate through range 42}
+Define $m=r-5$ and $j=m-5=r-10$. We use two overlapping proofs at the intermediate lengths.
+
+\begin{itemize}
+\item For $r\le8$ use the proposal's certificate. At $9\le r\le14$ run newton.py through $m=9$ using the terminal slice argument. This calculation was also extended separately through $r=24$.
+\item For $15\le r\le42$ use the two obstruction polynomials and the monic obstruction. The common divisor of the three integer polynomials has no roots outside $-1$ at each of $j=5,\ldots,32$. Only a necessary condition is needed. For even $j$ the monic obstruction repeats the positive-coefficient obstruction multiplied by $z^4$.
+\end{itemize}
+At $j=3,4$ the column computation leaves nonconstant residual factors. The slice test handles both lengths $r=13,14$. Failure of a necessary test to exclude an activity does not produce a charge.
+
+\sub{Diagonal algorithm}
+The call for each word computes its entire polynomial with integer coefficients. In diagonal.py the characters o, e, a and b mean $J,E,F_1,F_2$ respectively. The coordinates and fixed bits are exactly those in the array argument. For each vertex $(i,t)$ define $d=t-2i$. The edge from $(i,t)$ to $(i+1,t+2)$ joins consecutive column indices in the same layer $d$. The edge to $(i,t+1)$ joins the same column index in consecutive layers. Each layer's indices form an interval, checked in the script. Thus a layer is an independent path word subject to its prescribed bits.
+
+Before processing a layer the table at a mask $y$ sums the weights of all assignments to previous layers whose last occupied set is disjoint from $y$. For a new word $a$ discard it if it fails a prescribed bit. Otherwise take the table entry at its intersection with the preceding interval and multiply by $z^{|a|}$. This includes all interlayer constraints exactly once. To produce the next table apply the disjointness matrix on the current path, using the two subset transforms with signs between them. The transform follows from inclusion-exclusion over the common occupied positions, all subsets of which are still independent. The initial table has value one at the empty mask, and the answer is the final table at mask zero. A domain with no vertices has polynomial one.
+
+All arithmetic in the three obstructions is exact. The reciprocal obstruction has constant term $-1$, so $z$ cannot divide the gcd. The diagonal program removes all powers of $z+1$ and requires the remaining gcd to equal one. The log lists each actual length separately. It establishes no induction on this gcd.
+
+\sub{Independent checks}
+The column implementation traverses the array in increasing horizontal position after tabulating suffixes from the right, with shifted exclusions across columns. A different recursive compatibility routine accounts for disjointness. compare.py compares all coefficients of nine word polynomials for each $j=1,\ldots,22$ against the diagonal calculation, and the direct word rules at $j\le5$. The agreement log includes those small checks. parity.py performs direct time-row enumeration on the leading-degree tests, while block\_check.py checks several block identities in rational arithmetic. These diagnostics are distinct from the proof by exact polynomial gcds.
+
+The reductions of the first finite proof and the independent slice test both rely on the same initial word argument. Their agreement supplies an independent computational check through 23 and a separate overlap with the array calculation. No independent implementation is claimed for every length up to 42.
+
+
+\sub{Reproduction and scope}
+With CPython 3.12.16 and python-flint 0.9.0, run \texttt{python newton.py 9} and \texttt{python diagonal.py 32}. See \texttt{README.md} for the pinned upstream files and \texttt{check\_output.txt} for a combined replay. The final $j=32$ computation gives a gcd proportional to $(z+1)^{17}$. The proofs and computations leave the question at larger ranges open on the residual set in Theorem 1.
+
+\section*{Attribution and sources}
+The research used OpenAI Codex for derivations, programming, checks and drafting. Yuteng Chen directed the research and selected the result for submission. The accompanying work log and redacted tool history document this process. No external review is implied.
+\begin{enumerate}
+\item X. Zhang and Z. Cui, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2211}{Physics Commons problem PC-90214}, proposal 2211.
+\item X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/reduction.md}{Reduction to a finite test at any given range}. The word calculus, commutator and equal-flip exclusion are theirs.
+\item X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/finite.md}{Range-eight certificate and base cases}. Both repository links refer to revision \texttt{a273f64d40f2}.
+\end{enumerate}
+\end{document}

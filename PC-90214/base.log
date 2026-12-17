@@ -1,0 +1,7 @@
+r=4: 39 variables, 39 monomial pivots, 0 left
+r=8: 1869 variables, 1860 monomial pivots, 9 left
+z=-1: nullity at most 2
+examined 43 maximal minors; gcd up to units: (1, [(x, 45), (x + 1, 6)])
+non-scalar charge at z=-1, range 5, all N >= 15
+non-scalar charge at z=-1, range 5, all N >= 15
+independent determinant interpolation: (1, [(x, 45), (x + 1, 6)])

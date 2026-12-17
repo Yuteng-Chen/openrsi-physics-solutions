@@ -1,0 +1,70 @@
+Python 3.12.16 python-flint 0.9.0
+r=4: 39 variables, 39 monomial pivots, 0 left
+r=8: 1869 variables, 1860 monomial pivots, 9 left
+z=-1: nullity at most 2
+examined 43 maximal minors; gcd up to units: (1, [(x, 45), (x + 1, 6)])
+non-scalar charge at z=-1, range 5, all N >= 15
+non-scalar charge at z=-1, range 5, all N >= 15
+independent determinant interpolation: (1, [(x, 45), (x + 1, 6)])
+checked 5
+checked 6
+checked 7
+checked 8
+checked2 5
+checked2 6
+checked2 7
+checked2 8
+PASS 5
+PASS 6
+PASS 7
+PASS 8
+PASS 9
+interior PASS 1 10
+interior PASS 2 24
+interior PASS 3 65
+interior PASS 4 168
+interior PASS 5 442
+full integer test PASS 4 steps at -2,1,2 [2, 2, 2]
+full integer test PASS 5 steps at -2,1,2 [3, 3, 3]
+full integer test PASS 6 steps at -2,1,2 [3, 3, 3]
+full integer test PASS 7 steps at -2,1,2 [4, 3, 3]
+full integer test PASS 8 steps at -2,1,2 [4, 4, 4]
+full integer test PASS 9 steps at -2,1,2 [4, 4, 4]
+full integer test PASS 10 steps at -2,1,2 [5, 4, 4]
+m 4 dim 2 PASS 0.0
+m 5 dim 3 PASS 0.0
+m 6 dim 3 PASS 0.0
+m 7 dim 4 PASS 0.001
+factor x + 2 ranks 4 4
+m 8 dim 5 PASS 0.002
+factor x^2 + 3*x + 1 ranks 5 5
+m 9 dim 5 PASS 0.004
+j 5 r 15 gcd=(z+1)^ 4 PASS 0.001
+j 6 r 16 gcd=(z+1)^ 6 PASS 0.0
+j 7 r 17 gcd=(z+1)^ 7 PASS 0.001
+j 8 r 18 gcd=(z+1)^ 5 PASS 0.001
+j 9 r 19 gcd=(z+1)^ 6 PASS 0.001
+j 10 r 20 gcd=(z+1)^ 8 PASS 0.001
+j 11 r 21 gcd=(z+1)^ 8 PASS 0.003
+j 12 r 22 gcd=(z+1)^ 9 PASS 0.002
+j 13 r 23 gcd=(z+1)^ 8 PASS 0.005
+j 14 r 24 gcd=(z+1)^ 9 PASS 0.004
+j 15 r 25 gcd=(z+1)^ 10 PASS 0.011
+j 16 r 26 gcd=(z+1)^ 9 PASS 0.008
+j 17 r 27 gcd=(z+1)^ 10 PASS 0.023
+j 18 r 28 gcd=(z+1)^ 11 PASS 0.02
+j 19 r 29 gcd=(z+1)^ 12 PASS 0.053
+j 20 r 30 gcd=(z+1)^ 11 PASS 0.044
+j 21 r 31 gcd=(z+1)^ 12 PASS 0.125
+j 22 r 32 gcd=(z+1)^ 13 PASS 0.113
+j 23 r 33 gcd=(z+1)^ 14 PASS 0.323
+j 24 r 34 gcd=(z+1)^ 13 PASS 0.262
+j 25 r 35 gcd=(z+1)^ 14 PASS 0.657
+j 26 r 36 gcd=(z+1)^ 15 PASS 0.579
+j 27 r 37 gcd=(z+1)^ 16 PASS 1.719
+j 28 r 38 gcd=(z+1)^ 15 PASS 2.459
+j 29 r 39 gcd=(z+1)^ 16 PASS 6.158
+j 30 r 40 gcd=(z+1)^ 17 PASS 5.714
+j 31 r 41 gcd=(z+1)^ 18 PASS 19.462
+j 32 r 42 gcd=(z+1)^ 17 PASS 17.503
+Local checks completed. Expert review of the mathematical argument is required.

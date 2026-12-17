@@ -1,0 +1,12 @@
+interior PASS 1 10
+interior PASS 2 24
+interior PASS 3 65
+interior PASS 4 168
+interior PASS 5 442
+full integer test PASS 4 steps at -2,1,2 [2, 2, 2]
+full integer test PASS 5 steps at -2,1,2 [3, 3, 3]
+full integer test PASS 6 steps at -2,1,2 [3, 3, 3]
+full integer test PASS 7 steps at -2,1,2 [4, 3, 3]
+full integer test PASS 8 steps at -2,1,2 [4, 4, 4]
+full integer test PASS 9 steps at -2,1,2 [4, 4, 4]
+full integer test PASS 10 steps at -2,1,2 [5, 4, 4]

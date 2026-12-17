@@ -1,0 +1,35 @@
+m 4 dim 2 PASS 0.0
+m 5 dim 3 PASS 0.0
+m 6 dim 3 PASS 0.0
+m 7 dim 4 PASS 0.001
+factor x + 2 ranks 4 4
+m 8 dim 5 PASS 0.002
+factor x^2 + 3*x + 1 ranks 5 5
+m 9 dim 5 PASS 0.004
+factor 2*x + 1 ranks 7 7
+m 10 dim 7 PASS 0.008
+factor 2*x + 1 ranks 8 8
+factor x^2 + 3*x + 1 ranks 8 8
+factor x + 2 ranks 7 7
+m 11 dim 8 PASS 0.024
+factor 2*x + 1 ranks 9 9
+m 12 dim 9 PASS 0.029
+factor x + 2 ranks 11 11
+m 13 dim 12 PASS 0.117
+factor x + 2 ranks 12 12
+m 14 dim 13 PASS 0.171
+factor x + 2 ranks 15 15
+factor 2*x + 1 ranks 16 16
+m 15 dim 16 PASS 0.822
+factor 2*x + 1 ranks 20 20
+factor x + 2 ranks 17 17
+m 16 dim 20 PASS 2.418
+factor 2*x + 1 ranks 22 22
+factor x + 2 ranks 21 21
+m 17 dim 22 PASS 7.479
+factor 2*x + 1 ranks 28 28
+factor x + 2 ranks 26 26
+m 18 dim 28 PASS 40.11
+factor x + 2 ranks 29 29
+factor 2*x + 1 ranks 33 33
+m 19 dim 33 PASS 183.066
